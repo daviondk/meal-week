@@ -76,6 +76,18 @@ def analyze(name, report=False):
         return result
     if config.get("dataset") != "iteration2" or set(methods) != {"baseline", "agent", "agent_v2"}:
         raise ValueError("Final comparison requires all three methods on iteration2")
+    frozen = json.loads(
+        (ROOT / "reports/hw3/iteration2/frozen_config.json").read_text(encoding="utf-8")
+    )
+    for field in ("model", "sources", "prompts"):
+        if config[field] != frozen[field]:
+            raise ValueError("Run differs from frozen " + field)
+    if config["manifest"]["cases_sha256"] != frozen["new_cases_sha256"]:
+        raise ValueError("Run differs from frozen cases")
+    if {(r["id"], r["method"]) for r in rows} != {
+        (c["id"], method) for c in cases for method in methods
+    }:
+        raise ValueError("Final comparison is missing cases")
     pairs = {}
     for row in rows:
         pairs.setdefault(row["id"], {})[row["method"]] = row["score"]["passed"]
