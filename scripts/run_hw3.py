@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from mealweek.agent_v2 import POLICY, REVIEW_POLICY, run_agent  # noqa: E402
 from mealweek.data import OUT, prepare  # noqa: E402
 from mealweek.engine import digest  # noqa: E402
 from mealweek.llm import AGENT_PROMPT, BASELINE_PROMPT, MODEL, Client, run_case  # noqa: E402
@@ -46,9 +47,14 @@ def load_inputs():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--prepare", action="store_true")
-    parser.add_argument("--split", choices=["dev", "val", "test"], default="dev")
+    parser.add_argument("--split", choices=["dev", "val", "test", "new_test"], default="dev")
+    parser.add_argument("--dataset", choices=["original", "iteration2"], default="original")
+    parser.add_argument("--purpose", default="evaluation")
     parser.add_argument(
-        "--methods", nargs="+", choices=["baseline", "agent"], default=["baseline", "agent"]
+        "--methods",
+        nargs="+",
+        choices=["baseline", "agent", "agent_v2"],
+        default=["baseline", "agent"],
     )
     parser.add_argument("--max-calls", type=int, choices=[4, 6], default=4)
     parser.add_argument("--primary-only", action="store_true")
@@ -70,6 +76,17 @@ def main():
     if output.exists():
         parser.error("Run already exists: use a NEW run ID; previous attempts are immutable")
     catalog, cases, manifest = load_inputs()
+    if args.dataset == "iteration2":
+        from mealweek.iteration2_data import build_cases
+
+        cases = build_cases(catalog)
+        manifest = {
+            **manifest,
+            "cases_sha256": digest(cases),
+            "cases": len(cases),
+            "families": len(cases),
+            "splits": {"new_test": [c["id"] for c in cases]},
+        }
     selected = [
         c for c in cases if c["split"] == args.split and (not args.primary_only or c["primary"])
     ]
@@ -88,6 +105,8 @@ def main():
     }
     config = {
         "model": args.model,
+        "dataset": args.dataset,
+        "purpose": args.purpose,
         "split": args.split,
         "methods": args.methods,
         "max_calls": args.max_calls,
@@ -98,7 +117,11 @@ def main():
         "jobs": args.jobs,
         "manifest": manifest,
         "sources": source_hashes,
-        "prompts": {"baseline": BASELINE_PROMPT, "agent": AGENT_PROMPT},
+        "prompts": {
+            "baseline": BASELINE_PROMPT,
+            "agent": AGENT_PROMPT,
+            "agent_v2": {"interpret": POLICY, "review": REVIEW_POLICY},
+        },
         "schedule": [[c["id"], m] for c, m in jobs],
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
@@ -111,7 +134,11 @@ def main():
 
     def infer(job):
         case, method = job
-        prediction = run_case(case["public"], catalog, method, client, args.max_calls)
+        prediction = (
+            run_agent(case["public"], catalog, client)
+            if method == "agent_v2"
+            else run_case(case["public"], catalog, method, client, args.max_calls)
+        )
         return {
             "id": case["id"],
             "family": case["family"],

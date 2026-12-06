@@ -115,7 +115,10 @@ class Client:
         if tools:
             payload["tools"] = tools
             if len(tools) == 1:
-                payload["tool_choice"] = {"type": "function", "function": {"name": "prepare"}}
+                payload["tool_choice"] = {
+                    "type": "function",
+                    "function": {"name": tools[0]["function"]["name"]},
+                }
         headers = {"Content-Type": "application/json"}
         if self.key:
             headers["Authorization"] = "Bearer " + self.key

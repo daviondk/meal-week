@@ -4,6 +4,7 @@ import copy
 import json
 import unittest
 
+from mealweek.agent_v2 import decode, run_agent
 from mealweek.engine import MEALS, Session, totals
 from mealweek.llm import run_case
 from mealweek.scoring import evaluate, mcnemar, wilson
@@ -243,6 +244,85 @@ class ScoringTests(unittest.TestCase):
     def test_unrelated_day_change_is_detected(self):
         self.prediction["outcome"]["plan"][0]["recipe_id"] = "breakfast_sweet"
         self.assertIn("scope", evaluate(self.case, self.prediction, self.catalog)["violations"])
+
+
+class ReviewedAgentTests(unittest.TestCase):
+    def setUp(self):
+        self.catalog, self.state = fixture()
+        for key, value in self.catalog["ingredients"].items():
+            value["name"] = key
+
+    @staticmethod
+    def message(command, evidence):
+        return {
+            "role": "assistant",
+            "content": None,
+            "tool_calls": [
+                {
+                    "id": "call",
+                    "type": "function",
+                    "function": {
+                        "name": "interpret_request",
+                        "arguments": json.dumps({"command": command, "evidence": evidence}),
+                    },
+                }
+            ],
+        }
+
+    def test_infeasible_is_terminal_and_does_not_spend_budget_retrying(self):
+        public = {"text": "Составь неделю без rice", "state": self.state}
+        command = {"action": "week", "exclude": ["rice"]}
+        message = self.message(command, {"exclude": "без rice"})
+        client = FakeClient([message, message])
+        result = run_agent(public, self.catalog, client)
+        self.assertEqual(client.n, 2)
+        self.assertTrue(result["finished"])
+        self.assertEqual(result["outcome"]["status"], "infeasible")
+        self.assertIn("нет подходящего", result["text"])
+
+    def test_review_can_recover_dropped_exclusion(self):
+        first = self.message({"action": "week"}, {})
+        second = self.message({"action": "week", "exclude": ["rice"]}, {"exclude": "без rice"})
+        result = run_agent(
+            {"text": "Неделя без rice", "state": self.state},
+            self.catalog,
+            FakeClient([first, second]),
+        )
+        self.assertEqual(result["interpretations"][0]["executor"]["status"], "preview")
+        self.assertEqual(result["outcome"]["status"], "infeasible")
+        self.assertTrue(result["state_unchanged"])
+
+    def test_unquoted_target_is_not_accepted(self):
+        message = self.message(
+            {"action": "edit", "day": 1, "meal": "breakfast"}, {"day": "день 1", "meal": "завтрак"}
+        )
+        call = FakeClient([message]).complete([])
+        command, _, error = decode(call, "Сделай слаще", self.catalog)
+        self.assertIsNone(command)
+        self.assertIn("evidence", error)
+
+    def test_review_can_request_missing_target(self):
+        first = self.message({"action": "edit", "day": 1, "meal": "breakfast"}, {})
+        second = self.message({"action": "clarify", "reason": "missing_target"}, {})
+        result = run_agent(
+            {"text": "Сделай это слаще", "state": self.state},
+            self.catalog,
+            FakeClient([first, second]),
+        )
+        self.assertEqual(result["outcome"]["status"], "clarify")
+        self.assertIn("Уточните номер дня", result["text"])
+
+    def test_preview_text_uses_real_result_and_requires_confirmation(self):
+        message = self.message({"action": "week"}, {})
+        result = run_agent(
+            {"text": "Составь неделю", "state": self.state},
+            self.catalog,
+            FakeClient([message, message]),
+        )
+        self.assertIn("Меню ещё не сохранено", result["text"])
+        self.assertIn("отдельное подтверждение", result["text"])
+        self.assertIn("600.0 ккал", result["text"])
+        self.assertTrue(result["state_unchanged"])
 
 
 if __name__ == "__main__":
