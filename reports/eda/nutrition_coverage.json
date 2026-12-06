@@ -1,0 +1,775 @@
+{
+  "date": "2026-12-06",
+  "basket_size": 25,
+  "ion_url": "https://ion.ru/nauka/baza-dannykh-khimicheskogo-sostava/1-1-baza-dannykh/1.1_baza%20dannih.html",
+  "ion_sha256": "155107ddb381c14721c77fe995d604a5197982441446b54034e4d84645efbd6d",
+  "mapping_sha256": "c5d8e70ba5fa17abf6a61bf6018dc7f57edc00b42c3ce52c5d4227baa72364b7",
+  "ion_statuses": {
+    "compatible": 23,
+    "approximate": 2
+  },
+  "fdc_statuses": {
+    "approximate": 6,
+    "not_found": 3,
+    "compatible": 16
+  },
+  "ion_energy_flags": [
+    "oatmeal",
+    "rice"
+  ],
+  "comparable_pairs": 14,
+  "median_absolute_difference_per_100g": {
+    "kcal": 5.1,
+    "protein": 0.21500000000000002,
+    "fat": 0.18,
+    "carbs": 1.07
+  },
+  "carbohydrate_warning": "Raw source fields: definitions are not harmonized; difference is not measurement error.",
+  "results": [
+    {
+      "id": "buckwheat",
+      "target": "Гречневая крупа, сухая",
+      "ion": 59,
+      "ion_status": "compatible",
+      "fdc": 2708362,
+      "fdc_status": "approximate",
+      "note": "В FNDDS Buckwheat groats имеет 118 ккал/100 г; состав исходных компонентов относится к приготовленной каше. Сухую крупу им не заменяем.",
+      "ion_name": "Крупа гречневая",
+      "ion_values": {
+        "kcal": 328.5,
+        "protein": 12.6,
+        "fat": 3.3,
+        "carbs": 62.1
+      },
+      "fdc_name": "Buckwheat groats",
+      "fdc_values": {
+        "kcal": 118.0,
+        "fat": 3.97,
+        "carbs": 18.99,
+        "protein": 3.24
+      },
+      "ion_energy_suspect": false,
+      "comparable": false,
+      "delta_fndds_minus_ion": {
+        "kcal": -210.5,
+        "protein": -9.36,
+        "fat": 0.67,
+        "carbs": -43.11
+      }
+    },
+    {
+      "id": "curd",
+      "target": "Творог 5%",
+      "ion": 972,
+      "ion_status": "compatible",
+      "fdc": 2705749,
+      "fdc_status": "approximate",
+      "note": "Farmer's cottage cheese содержит 9,73 г жира/100 г; это не творог 5%.",
+      "ion_name": "Творог \"Крестьянский\" 5,0% жира",
+      "ion_values": {
+        "kcal": 101.0,
+        "protein": 13.0,
+        "fat": 5.0,
+        "carbs": 1.0
+      },
+      "fdc_name": "Cottage cheese, farmer's",
+      "fdc_values": {
+        "kcal": 148.0,
+        "protein": 10.96,
+        "fat": 9.73,
+        "carbs": 4.33
+      },
+      "ion_energy_suspect": false,
+      "comparable": false,
+      "delta_fndds_minus_ion": {
+        "kcal": 47.0,
+        "protein": -2.04,
+        "fat": 4.73,
+        "carbs": 3.33
+      }
+    },
+    {
+      "id": "kefir",
+      "target": "Кефир 2,5%",
+      "ion": 916,
+      "ion_status": "compatible",
+      "fdc": 2705394,
+      "fdc_status": "approximate",
+      "note": "Обобщённый Kefir содержит 0,96 г жира и 7,48 г углеводов; жирность не совпадает.",
+      "ion_name": "Кефир 2,5% жира",
+      "ion_values": {
+        "kcal": 50.1,
+        "protein": 2.9,
+        "fat": 2.5,
+        "carbs": 4.0
+      },
+      "fdc_name": "Kefir",
+      "fdc_values": {
+        "fat": 0.96,
+        "carbs": 7.48,
+        "kcal": 52.0,
+        "protein": 3.59
+      },
+      "ion_energy_suspect": false,
+      "comparable": false,
+      "delta_fndds_minus_ion": {
+        "kcal": 1.9,
+        "protein": 0.69,
+        "fat": -1.54,
+        "carbs": 3.48
+      }
+    },
+    {
+      "id": "sour_cream",
+      "target": "Сметана 20%",
+      "ion": 941,
+      "ion_status": "compatible",
+      "fdc": 2705614,
+      "fdc_status": "approximate",
+      "note": "Sour cream, regular содержит 17,99 г жира; конкретная сметана 20% не подтверждена.",
+      "ion_name": "Сметана 20,0% жира",
+      "ion_values": {
+        "kcal": 203.6,
+        "protein": 2.5,
+        "fat": 20.0,
+        "carbs": 3.4
+      },
+      "fdc_name": "Sour cream, regular",
+      "fdc_values": {
+        "fat": 17.99,
+        "carbs": 5.56,
+        "kcal": 196.0,
+        "protein": 3.07
+      },
+      "ion_energy_suspect": false,
+      "comparable": false,
+      "delta_fndds_minus_ion": {
+        "kcal": -7.6,
+        "protein": 0.57,
+        "fat": -2.01,
+        "carbs": 2.16
+      }
+    },
+    {
+      "id": "ryazhenka",
+      "target": "Ряженка 4%",
+      "ion": 2125,
+      "ion_status": "compatible",
+      "fdc": null,
+      "fdc_status": "not_found",
+      "note": "Поиск ryazhenka, fermented baked milk и baked milk в названиях FNDDS не дал соответствия; кефир не принимается как замена.",
+      "ion_name": "Ряженка 4,0% жира",
+      "ion_values": {
+        "kcal": 64.0,
+        "protein": 2.8,
+        "fat": 4.0,
+        "carbs": 4.2
+      },
+      "fdc_name": null,
+      "fdc_values": null,
+      "ion_energy_suspect": false,
+      "comparable": false,
+      "delta_fndds_minus_ion": null
+    },
+    {
+      "id": "oatmeal",
+      "target": "Овсяная каша на воде без сахара и жира",
+      "ion": 2292,
+      "ion_status": "compatible",
+      "fdc": 2708381,
+      "fdc_status": "compatible",
+      "note": "Сопоставимы по описанию, но калорийность строки ФИЦ не согласуется с БЖУ; в сравнение пригодных значений не входит.",
+      "ion_name": "Каша геркулесовая вязкая на воде б/сах б/ж (вар. I)",
+      "ion_values": {
+        "kcal": 2.46,
+        "protein": 1.38,
+        "fat": 0.31,
+        "carbs": 10.92
+      },
+      "fdc_name": "Oatmeal, regular or quick, made with water, no added fat",
+      "fdc_values": {
+        "carbs": 11.36,
+        "protein": 2.21,
+        "kcal": 64.0,
+        "fat": 1.09
+      },
+      "ion_energy_suspect": true,
+      "comparable": false,
+      "delta_fndds_minus_ion": {
+        "kcal": 61.54,
+        "protein": 0.83,
+        "fat": 0.78,
+        "carbs": 0.44
+      }
+    },
+    {
+      "id": "rice",
+      "target": "Белый рис, варёный без добавленного жира",
+      "ion": 386,
+      "ion_status": "compatible",
+      "fdc": 2708408,
+      "fdc_status": "compatible",
+      "note": "Строка ФИЦ найдена, но не проходит грубую проверку согласованности энергии и БЖУ.",
+      "ion_name": "Рис отварной {б/в}",
+      "ion_values": {
+        "kcal": 2.39232,
+        "protein": 0.35244,
+        "fat": 0.11,
+        "carbs": 23.407356
+      },
+      "fdc_name": "Rice, white, cooked, no added fat",
+      "fdc_values": {
+        "fat": 0.28,
+        "carbs": 27.99,
+        "kcal": 129.0,
+        "protein": 2.67
+      },
+      "ion_energy_suspect": true,
+      "comparable": false,
+      "delta_fndds_minus_ion": {
+        "kcal": 126.6077,
+        "protein": 2.3176,
+        "fat": 0.17,
+        "carbs": 4.5826
+      }
+    },
+    {
+      "id": "banana",
+      "target": "Банан, съедобная часть, сырой",
+      "ion": 1266,
+      "ion_status": "compatible",
+      "fdc": 2709224,
+      "fdc_status": "compatible",
+      "note": "Сорт и спелость не фиксированы; сравниваются справочные обобщения.",
+      "ion_name": "Бананы",
+      "ion_values": {
+        "kcal": 90.9,
+        "protein": 1.5,
+        "fat": 0.1,
+        "carbs": 21.0
+      },
+      "fdc_name": "Banana, raw",
+      "fdc_values": {
+        "fat": 0.28,
+        "carbs": 22.71,
+        "protein": 0.74,
+        "kcal": 97.0
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": 6.1,
+        "protein": -0.76,
+        "fat": 0.18,
+        "carbs": 1.71
+      }
+    },
+    {
+      "id": "sugar",
+      "target": "Сахар-песок белый",
+      "ion": 1150,
+      "ion_status": "compatible",
+      "fdc": 2710258,
+      "fdc_status": "compatible",
+      "note": "Обобщённые записи сахара-песка.",
+      "ion_name": "Сахар-песок",
+      "ion_values": {
+        "kcal": 399.2,
+        "protein": 0.0,
+        "fat": 0.0,
+        "carbs": 99.8
+      },
+      "fdc_name": "Sugar, white, granulated or lump",
+      "fdc_values": {
+        "carbs": 99.6,
+        "kcal": 401.0,
+        "fat": 0.32,
+        "protein": 0.0
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": 1.8,
+        "protein": 0.0,
+        "fat": 0.32,
+        "carbs": -0.2
+      }
+    },
+    {
+      "id": "yogurt",
+      "target": "Йогурт натуральный без добавок, 3,2%",
+      "ion": 918,
+      "ion_status": "approximate",
+      "fdc": 2705418,
+      "fdc_status": "approximate",
+      "note": "В названии ФИЦ не уточнено отсутствие добавок; в FNDDS plain yogurt имеет 4,48 г жира.",
+      "ion_name": "Йогурт 3,2% жира",
+      "ion_values": {
+        "kcal": 72.8,
+        "protein": 5.0,
+        "fat": 3.2,
+        "carbs": 6.0
+      },
+      "fdc_name": "Yogurt, whole milk, plain",
+      "fdc_values": {
+        "carbs": 5.57,
+        "kcal": 78.0,
+        "protein": 3.82,
+        "fat": 4.48
+      },
+      "ion_energy_suspect": false,
+      "comparable": false,
+      "delta_fndds_minus_ion": {
+        "kcal": 5.2,
+        "protein": -1.18,
+        "fat": 1.28,
+        "carbs": -0.43
+      }
+    },
+    {
+      "id": "strawberry",
+      "target": "Клубника свежая",
+      "ion": 1274,
+      "ion_status": "compatible",
+      "fdc": 2709283,
+      "fdc_status": "compatible",
+      "note": "Садовая земляника, сырая съедобная часть.",
+      "ion_name": "Клубника (земляника садовая) свежая",
+      "ion_values": {
+        "kcal": 36.8,
+        "protein": 0.8,
+        "fat": 0.4,
+        "carbs": 7.5
+      },
+      "fdc_name": "Strawberries, raw",
+      "fdc_values": {
+        "carbs": 7.96,
+        "kcal": 36.0,
+        "protein": 0.64,
+        "fat": 0.22
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": -0.8,
+        "protein": -0.16,
+        "fat": -0.18,
+        "carbs": 0.46
+      }
+    },
+    {
+      "id": "tomato",
+      "target": "Помидор сырой",
+      "ion": 1192,
+      "ion_status": "compatible",
+      "fdc": 2709719,
+      "fdc_status": "compatible",
+      "note": "Свежие помидоры без добавок.",
+      "ion_name": "Помидоры грунтовые свежие",
+      "ion_values": {
+        "kcal": 21.4,
+        "protein": 1.1,
+        "fat": 0.2,
+        "carbs": 3.8
+      },
+      "fdc_name": "Tomatoes, raw",
+      "fdc_values": {
+        "kcal": 20.0,
+        "carbs": 4.04,
+        "fat": 0.31,
+        "protein": 0.82
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": -1.4,
+        "protein": -0.28,
+        "fat": 0.11,
+        "carbs": 0.24
+      }
+    },
+    {
+      "id": "cucumber",
+      "target": "Огурец сырой",
+      "ion": 1188,
+      "ion_status": "compatible",
+      "fdc": 2709784,
+      "fdc_status": "compatible",
+      "note": "Свежие огурцы; сорт и способ выращивания могут различаться.",
+      "ion_name": "Огурцы свежие (грунтовые)",
+      "ion_values": {
+        "kcal": 14.1,
+        "protein": 0.8,
+        "fat": 0.1,
+        "carbs": 2.5
+      },
+      "fdc_name": "Cucumber, raw",
+      "fdc_values": {
+        "kcal": 16.0,
+        "carbs": 2.95,
+        "fat": 0.18,
+        "protein": 0.62
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": 1.9,
+        "protein": -0.18,
+        "fat": 0.08,
+        "carbs": 0.45
+      }
+    },
+    {
+      "id": "sunflower_oil",
+      "target": "Подсолнечное масло",
+      "ion": 1445,
+      "ion_status": "compatible",
+      "fdc": 2710192,
+      "fdc_status": "compatible",
+      "note": "Другие растительные масла не подставлялись.",
+      "ion_name": "Масло подсолнечное",
+      "ion_values": {
+        "kcal": 899.0,
+        "protein": 0.0,
+        "fat": 99.9,
+        "carbs": 0.0
+      },
+      "fdc_name": "Sunflower oil",
+      "fdc_values": {
+        "protein": 0.0,
+        "kcal": 900.0,
+        "fat": 100.0,
+        "carbs": 0.0
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": 1.0,
+        "protein": 0.0,
+        "fat": 0.1,
+        "carbs": 0.0
+      }
+    },
+    {
+      "id": "chili",
+      "target": "Острый стручковый перец, сырой",
+      "ion": 2309,
+      "ion_status": "compatible",
+      "fdc": 2709798,
+      "fdc_status": "compatible",
+      "note": "Обобщённая категория острого перца; конкретный сорт и острота не установлены.",
+      "ion_name": "Перец горький стручковый",
+      "ion_values": {
+        "kcal": 26.4,
+        "protein": 1.3,
+        "fat": 0.0,
+        "carbs": 5.3
+      },
+      "fdc_name": "Peppers, hot, raw",
+      "fdc_values": {
+        "carbs": 7.66,
+        "protein": 1.39,
+        "kcal": 34.0,
+        "fat": 0.4
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": 7.6,
+        "protein": 0.09,
+        "fat": 0.4,
+        "carbs": 2.36
+      }
+    },
+    {
+      "id": "garlic",
+      "target": "Чеснок, сырая луковица",
+      "ion": 1198,
+      "ion_status": "compatible",
+      "fdc": 2709786,
+      "fdc_status": "compatible",
+      "note": "Сильное расхождение калорийности и углеводов требует проверки первичного источника; совпадения названия недостаточно.",
+      "ion_name": "Чеснок луковица",
+      "ion_values": {
+        "kcal": 46.8,
+        "protein": 6.5,
+        "fat": 0.0,
+        "carbs": 5.2
+      },
+      "fdc_name": "Garlic, raw",
+      "fdc_values": {
+        "carbs": 28.2,
+        "fat": 0.38,
+        "kcal": 143.0,
+        "protein": 6.62
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": 96.2,
+        "protein": 0.12,
+        "fat": 0.38,
+        "carbs": 23.0
+      }
+    },
+    {
+      "id": "lemon",
+      "target": "Лимон сырой, съедобная часть",
+      "ion": 1277,
+      "ion_status": "compatible",
+      "fdc": 2709168,
+      "fdc_status": "compatible",
+      "note": "Лимонный сок — отдельный продукт и в эту пару не входит.",
+      "ion_name": "Лимон",
+      "ion_values": {
+        "kcal": 16.5,
+        "protein": 0.9,
+        "fat": 0.1,
+        "carbs": 3.0
+      },
+      "fdc_name": "Lemon, raw",
+      "fdc_values": {
+        "fat": 0.3,
+        "protein": 1.1,
+        "kcal": 29.0,
+        "carbs": 9.32
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": 12.5,
+        "protein": 0.2,
+        "fat": 0.2,
+        "carbs": 6.32
+      }
+    },
+    {
+      "id": "potato",
+      "target": "Картофель сырой",
+      "ion": 46,
+      "ion_status": "compatible",
+      "fdc": null,
+      "fdc_status": "not_found",
+      "note": "В проверенном FNDDS найдены приготовленные варианты, сырой картофель не найден. Они не заменяют сырой вес ингредиента.",
+      "ion_name": "Картофель сырой (свежий)",
+      "ion_values": {
+        "kcal": 76.8,
+        "protein": 2.0,
+        "fat": 0.4,
+        "carbs": 16.3
+      },
+      "fdc_name": null,
+      "fdc_values": null,
+      "ion_energy_suspect": false,
+      "comparable": false,
+      "delta_fndds_minus_ion": null
+    },
+    {
+      "id": "carrot",
+      "target": "Морковь сырая",
+      "ion": 1187,
+      "ion_status": "compatible",
+      "fdc": 2709660,
+      "fdc_status": "compatible",
+      "note": "Свежая морковь без соуса и добавок.",
+      "ion_name": "Морковь свежая красная",
+      "ion_values": {
+        "kcal": 33.7,
+        "protein": 1.3,
+        "fat": 0.1,
+        "carbs": 6.9
+      },
+      "fdc_name": "Carrots, raw",
+      "fdc_values": {
+        "protein": 0.87,
+        "kcal": 44.0,
+        "carbs": 9.68,
+        "fat": 0.24
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": 10.3,
+        "protein": -0.43,
+        "fat": 0.14,
+        "carbs": 2.78
+      }
+    },
+    {
+      "id": "cabbage",
+      "target": "Капуста белокочанная сырая",
+      "ion": 1184,
+      "ion_status": "compatible",
+      "fdc": 2709773,
+      "fdc_status": "compatible",
+      "note": "Белокочанная/green cabbage, не краснокочанная и не китайская.",
+      "ion_name": "Капуста белокочанная свежая",
+      "ion_values": {
+        "kcal": 26.9,
+        "protein": 1.8,
+        "fat": 0.1,
+        "carbs": 4.7
+      },
+      "fdc_name": "Cabbage, green, raw",
+      "fdc_values": {
+        "protein": 0.96,
+        "fat": 0.23,
+        "carbs": 6.38,
+        "kcal": 31.0
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": 4.1,
+        "protein": -0.84,
+        "fat": 0.13,
+        "carbs": 1.68
+      }
+    },
+    {
+      "id": "apple",
+      "target": "Яблоко сырое",
+      "ion": 1291,
+      "ion_status": "compatible",
+      "fdc": 2709215,
+      "fdc_status": "compatible",
+      "note": "Сорт не фиксирован; значения не являются измерением одного и того же яблока.",
+      "ion_name": "Яблоки свежие",
+      "ion_values": {
+        "kcal": 44.4,
+        "protein": 0.4,
+        "fat": 0.4,
+        "carbs": 9.8
+      },
+      "fdc_name": "Apple, raw",
+      "fdc_values": {
+        "carbs": 14.8,
+        "protein": 0.17,
+        "fat": 0.15,
+        "kcal": 61.0
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": 16.6,
+        "protein": -0.23,
+        "fat": -0.25,
+        "carbs": 5.0
+      }
+    },
+    {
+      "id": "egg",
+      "target": "Яйцо куриное целое сырое",
+      "ion": 2287,
+      "ion_status": "compatible",
+      "fdc": 2707152,
+      "fdc_status": "compatible",
+      "note": "Съедобная часть без скорлупы, не жареное яйцо.",
+      "ion_name": "Яйцо куриное сырое",
+      "ion_values": {
+        "kcal": 157.1,
+        "protein": 12.7,
+        "fat": 11.5,
+        "carbs": 0.7
+      },
+      "fdc_name": "Egg, whole, raw",
+      "fdc_values": {
+        "carbs": 0.96,
+        "protein": 12.4,
+        "fat": 9.96,
+        "kcal": 143.0
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": -14.1,
+        "protein": -0.3,
+        "fat": -1.54,
+        "carbs": 0.26
+      }
+    },
+    {
+      "id": "chicken",
+      "target": "Куриная грудка без кожи, сырая",
+      "ion": 4122,
+      "ion_status": "approximate",
+      "fdc": null,
+      "fdc_status": "not_found",
+      "note": "ФИЦ: курица без кожи, но отруб не указан. FNDDS: breast ... from raw описывает готовую курицу, а не сырое филе.",
+      "ion_name": "Курица без кожи",
+      "ion_values": {
+        "kcal": 243.4,
+        "protein": 22.6,
+        "fat": 17.0,
+        "carbs": 0.0
+      },
+      "fdc_name": null,
+      "fdc_values": null,
+      "ion_energy_suspect": false,
+      "comparable": false,
+      "delta_fndds_minus_ion": null
+    },
+    {
+      "id": "milk",
+      "target": "Коровье молоко 3,2%",
+      "ion": 929,
+      "ion_status": "compatible",
+      "fdc": 2705385,
+      "fdc_status": "compatible",
+      "note": "Whole milk в этом выпуске содержит 3,2 г жира/100 г.",
+      "ion_name": "Молоко 3,2% жира",
+      "ion_values": {
+        "kcal": 58.8,
+        "protein": 2.8,
+        "fat": 3.2,
+        "carbs": 4.7
+      },
+      "fdc_name": "Milk, whole",
+      "fdc_values": {
+        "carbs": 4.63,
+        "fat": 3.2,
+        "protein": 3.27,
+        "kcal": 61.0
+      },
+      "ion_energy_suspect": false,
+      "comparable": true,
+      "delta_fndds_minus_ion": {
+        "kcal": 2.2,
+        "protein": 0.47,
+        "fat": 0.0,
+        "carbs": -0.07
+      }
+    },
+    {
+      "id": "butter",
+      "target": "Сливочное масло 82,5%",
+      "ion": 1418,
+      "ion_status": "compatible",
+      "fdc": 2710155,
+      "fdc_status": "approximate",
+      "note": "Butter, stick содержит 82,2 г жира; точная жирность 82,5% и отсутствие соли не подтверждены.",
+      "ion_name": "Масло сливочное несоленое, 82,5%",
+      "ion_values": {
+        "kcal": 747.7,
+        "protein": 0.5,
+        "fat": 82.5,
+        "carbs": 0.8
+      },
+      "fdc_name": "Butter, stick",
+      "fdc_values": {
+        "fat": 82.2,
+        "protein": 0.85,
+        "kcal": 743.0,
+        "carbs": 0.06
+      },
+      "ion_energy_suspect": false,
+      "comparable": false,
+      "delta_fndds_minus_ion": {
+        "kcal": -4.7,
+        "protein": 0.35,
+        "fat": -0.3,
+        "carbs": -0.74
+      }
+    }
+  ]
+}

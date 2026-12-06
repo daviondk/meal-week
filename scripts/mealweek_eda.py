@@ -242,6 +242,9 @@ def audit_edits(nutrients):
         "variants": sum(len(r["variants"]) for r in catalog["recipes"].values()),
         "cases": len(cases),
         "families": len({c["family"] for c in cases}),
+        "evaluation_scope": "development_cases_with_manually_structured_input",
+        "preferences_rule_adapted_after_errors": ["O3", "Y3", "R2"],
+        "measures_free_text_understanding": False,
         "label_audit": {
             "duplicate_ids": len(cases) - len({c["id"] for c in cases}),
             "duplicate_texts": len(cases) - len({c["text"].strip().casefold() for c in cases}),
@@ -302,7 +305,7 @@ def draw_figures(group_values, edits):
     ax.set_yticks(range(len(labels)), labels)
     ax.set_xlim(0, max(total) + 2)
     ax.set_xlabel("Число совпадений с разметкой")
-    ax.set_title("Правки рецептов по полям формы", loc="left")
+    ax.set_title("Правила на 18 примерах разработки · вход — поля формы", loc="left")
     ax.invert_yaxis()
     ax.legend(loc="lower right", frameon=False)
     fig.savefig(OUTPUT / "edits.png", dpi=150)

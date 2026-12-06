@@ -127,6 +127,13 @@
     "variants": 10,
     "cases": 18,
     "families": 7,
+    "evaluation_scope": "development_cases_with_manually_structured_input",
+    "preferences_rule_adapted_after_errors": [
+      "O3",
+      "Y3",
+      "R2"
+    ],
+    "measures_free_text_understanding": false,
     "label_audit": {
       "duplicate_ids": 0,
       "duplicate_texts": 0,
