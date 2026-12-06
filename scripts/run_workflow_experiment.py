@@ -96,6 +96,18 @@ def report(name):
         ),
         "feedback": [],
     }
+    for method in METHODS:
+        result["methods"][method]["categories"] = {
+            category: {
+                "n": sum(r["method"] == method and r["category"] == category for r in rows),
+                "passed": sum(
+                    r["score"]["passed"]
+                    for r in rows
+                    if r["method"] == method and r["category"] == category
+                ),
+            }
+            for category in sorted({r["category"] for r in rows})
+        }
     for r in rows:
         if r["method"] != "agent_v3":
             continue

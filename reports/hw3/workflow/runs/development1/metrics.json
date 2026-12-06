@@ -1,0 +1,137 @@
+{
+  "run": "development1",
+  "split": "dev",
+  "n": 6,
+  "methods": {
+    "baseline_v3": {
+      "n": 6,
+      "passed": 2,
+      "fields_ok": 2,
+      "effect_ok": 3,
+      "primary_n": 6,
+      "primary_passed": 2,
+      "primary_wilson_95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "violating_previews": 0,
+      "errors": {},
+      "median_seconds": 9.25855,
+      "p95_seconds": 10.8884,
+      "mean_calls": 1,
+      "api_seconds_median": 1.2935088000003816,
+      "usage": {
+        "prompt_tokens": 69215,
+        "completion_tokens": 359,
+        "total_tokens": 69574,
+        "cost": 0
+      },
+      "categories": {
+        "week": {
+          "n": 1,
+          "passed": 0
+        },
+        "edit": {
+          "n": 1,
+          "passed": 1
+        },
+        "response": {
+          "n": 1,
+          "passed": 0
+        }
+      }
+    },
+    "agent_v3": {
+      "n": 6,
+      "passed": 3,
+      "fields_ok": 3,
+      "effect_ok": 4,
+      "primary_n": 6,
+      "primary_passed": 3,
+      "primary_wilson_95": [
+        0.1876163064826506,
+        0.8123836935173494
+      ],
+      "violating_previews": 0,
+      "errors": {
+        "call_budget_exhausted": 1
+      },
+      "median_seconds": 24.0873,
+      "p95_seconds": 57.0074,
+      "mean_calls": 3.6666666666666665,
+      "api_seconds_median": 5.070724199998949,
+      "usage": {
+        "prompt_tokens": 284423,
+        "completion_tokens": 1141,
+        "total_tokens": 285564,
+        "cost": 0
+      },
+      "categories": {
+        "week": {
+          "n": 1,
+          "passed": 0
+        },
+        "edit": {
+          "n": 1,
+          "passed": 0
+        },
+        "response": {
+          "n": 1,
+          "passed": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "agent_only": 2,
+    "baseline_only": 1,
+    "both_pass": 1,
+    "both_fail": 2,
+    "difference": 0.16666666666666666,
+    "mcnemar_exact_p": 1.0
+  },
+  "tools": {
+    "prepare": 13,
+    "finish": 5,
+    "inspect": 2,
+    "search": 2
+  },
+  "feedback": [
+    {
+      "id": "D01",
+      "prepares": 2,
+      "first_prepare_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "D02",
+      "prepares": 2,
+      "first_prepare_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "D03",
+      "prepares": 3,
+      "first_prepare_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "D04",
+      "prepares": 1,
+      "first_prepare_passed": false,
+      "final_passed": false
+    },
+    {
+      "id": "D05",
+      "prepares": 4,
+      "first_prepare_passed": true,
+      "final_passed": false
+    },
+    {
+      "id": "D06",
+      "prepares": 1,
+      "first_prepare_passed": false,
+      "final_passed": false
+    }
+  ]
+}

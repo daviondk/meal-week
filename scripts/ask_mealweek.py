@@ -11,29 +11,44 @@ sys.path.insert(0, str(ROOT))
 from mealweek.agent_v2 import run_agent  # noqa: E402
 from mealweek.data import initial_state  # noqa: E402
 from mealweek.llm import Client, run_case  # noqa: E402
+from mealweek.workflow import run_workflow  # noqa: E402
 from scripts.run_hw3 import load_inputs  # noqa: E402
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--text", required=True)
-    parser.add_argument("--method", choices=["baseline", "agent", "agent_v2"], default="agent_v2")
+    parser.add_argument(
+        "--method",
+        choices=["baseline", "agent", "agent_v2", "baseline_v3", "agent_v3"],
+        default="agent_v3",
+    )
     parser.add_argument("--variant", type=int, choices=[0, 1, 2], default=0)
-    parser.add_argument("--max-calls", type=int, choices=[4, 6], default=4)
+    parser.add_argument("--max-calls", type=int, choices=[4, 6], default=6)
     args = parser.parse_args()
     catalog, _, _ = load_inputs()
     state = initial_state(catalog, args.variant)
     public = {"text": args.text, "state": state}
-    result = (
-        run_agent(public, catalog, Client())
-        if args.method == "agent_v2"
-        else run_case(public, catalog, args.method, Client(), args.max_calls)
-    )
+    if args.method in ("baseline_v3", "agent_v3"):
+        result = run_workflow(public, catalog, Client(), args.method, args.max_calls)
+    elif args.method == "agent_v2":
+        result = run_agent(public, catalog, Client())
+    else:
+        result = run_case(public, catalog, args.method, Client(), args.max_calls)
     print(
         json.dumps(
             {
                 k: result[k]
-                for k in ("command", "outcome", "text", "error", "state_unchanged", "usage")
+                for k in (
+                    "command",
+                    "outcome",
+                    "text",
+                    "error",
+                    "state_unchanged",
+                    "usage",
+                    "trace",
+                )
+                if k in result
             },
             ensure_ascii=False,
             indent=2,
