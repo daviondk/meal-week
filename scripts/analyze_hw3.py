@@ -40,6 +40,13 @@ def describe(records):
         "n": len(records),
         "passed": sum(r["score"]["passed"] for r in records),
         "fields_ok": sum(r["score"]["fields_ok"] for r in records),
+        "effect_ok": sum(
+            r["score"]["status_ok"]
+            and not r["score"]["violations"]
+            and r["prediction"]["finished"]
+            and not r["prediction"]["error"]
+            for r in records
+        ),
         "primary_n": len(primary),
         "primary_passed": successes,
         "primary_wilson_95": wilson(successes, len(primary)),
@@ -90,10 +97,16 @@ def select(names):
     if destination.exists():
         raise ValueError("Selection is already frozen; do not overwrite it after viewing test")
     candidates = []
+    reference = None
     for name in names:
         config, records = read_run(name)
         if config["split"] != "val":
             raise ValueError("Selection only permits validation runs")
+        signature = {k: config[k] for k in ("model", "manifest", "sources", "prompts")}
+        signature["agent_cases"] = sorted(r["id"] for r in records if r["method"] == "agent")
+        if reference is not None and signature != reference:
+            raise ValueError("Validation candidates differ in data, model, prompts or code")
+        reference = signature
         stats = describe([r for r in records if r["method"] == "agent"])
         candidates.append(
             {

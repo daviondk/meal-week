@@ -1,0 +1,25 @@
+{
+  "judge": "Assistant in the current authoring session; no external judge API",
+  "purpose": "Rubric application on three validation menus before test outputs are read",
+  "independent_human_validation": false,
+  "rubric": "docs/hw3_judge.md",
+  "source_run": "val4",
+  "reviewed_method": "baseline",
+  "records": [
+    {
+      "case_id": "W02-0",
+      "scores": {"preferences": 2, "diversity": 1, "history": null, "practicality": 1, "edit": null},
+      "reason": "Чеснок исключён. Основы блюд и овощи меняются, но рис и яйцо встречаются во всех 14 обедах и ужинах, овсянка и йогурт — во всех завтраках. Инструкции ограничены общими фразами о приготовлении яйца и соединении компонентов, без полного процесса готовки."
+    },
+    {
+      "case_id": "W05-0",
+      "scores": {"preferences": null, "diversity": 1, "history": null, "practicality": 1, "edit": null},
+      "reason": "По метаданным все блюда не дольше 20 минут. Обеды чередуют только две основы l2/l3, рис и яйцо остаются во всех 14 обедах и ужинах. В карточках нет полных пошаговых инструкций, поэтому выполнимость для участника пилота не подтверждена."
+    },
+    {
+      "case_id": "W08-0",
+      "scores": {"preferences": null, "diversity": 1, "history": 2, "practicality": 1, "edit": null},
+      "reason": "Недавние семейства b3/l3/d3 и их вкусовые варианты отсутствуют. Есть три основы для каждого приёма пищи, но основные ингредиенты однообразны: рис и яйцо во всех обедах и ужинах. Краткие инструкции недостаточны для подтверждённого кулинарного пилота."
+    }
+  ]
+}

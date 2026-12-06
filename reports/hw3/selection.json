@@ -1,0 +1,97 @@
+{
+  "rule": "fewest violations, most successes, fewest calls, smaller cap",
+  "selected_run": "val4",
+  "max_calls": 4,
+  "candidates": [
+    {
+      "run": "val4",
+      "max_calls": 4,
+      "stats": {
+        "n": 30,
+        "passed": 26,
+        "fields_ok": 27,
+        "effect_ok": 27,
+        "primary_n": 10,
+        "primary_passed": 8,
+        "primary_wilson_95": [
+          0.49016247153664183,
+          0.9433178485456247
+        ],
+        "violating_previews": 1,
+        "errors": {
+          "call_budget_exhausted": 2
+        },
+        "median_seconds": 18.8918,
+        "p95_seconds": 39.6184,
+        "mean_calls": 2.3666666666666667,
+        "api_seconds_median": 3.1839186999999356,
+        "usage": {
+          "prompt_tokens": 610712,
+          "completion_tokens": 7912,
+          "total_tokens": 618624,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 9,
+            "passed": 9
+          },
+          "edit": {
+            "n": 12,
+            "passed": 10
+          },
+          "response": {
+            "n": 9,
+            "passed": 7
+          }
+        }
+      },
+      "predictions_sha256": "0d99c0313f264d742693eab8f3b01335dbe446002ae77609d4c16d20d608c9f8"
+    },
+    {
+      "run": "val6",
+      "max_calls": 6,
+      "stats": {
+        "n": 30,
+        "passed": 25,
+        "fields_ok": 27,
+        "effect_ok": 27,
+        "primary_n": 10,
+        "primary_passed": 8,
+        "primary_wilson_95": [
+          0.49016247153664183,
+          0.9433178485456247
+        ],
+        "violating_previews": 2,
+        "errors": {
+          "call_budget_exhausted": 1
+        },
+        "median_seconds": 18.1828,
+        "p95_seconds": 55.1386,
+        "mean_calls": 2.466666666666667,
+        "api_seconds_median": 3.2877533999999287,
+        "usage": {
+          "prompt_tokens": 642687,
+          "completion_tokens": 8242,
+          "total_tokens": 650929,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 9,
+            "passed": 9
+          },
+          "edit": {
+            "n": 12,
+            "passed": 9
+          },
+          "response": {
+            "n": 9,
+            "passed": 7
+          }
+        }
+      },
+      "predictions_sha256": "5b633876eefd3034ecb93accdaacd930db0d8d0963161f4e9ca778207fae1cda"
+    }
+  ]
+}
