@@ -332,6 +332,20 @@ class ReviewedAgentTests(unittest.TestCase):
         self.assertEqual(result["command"]["action"], "clarify")
         self.assertEqual(result["outcome"]["reason"], "conflict")
 
+    def test_week_time_budget_needs_explicit_per_dish_scope(self):
+        command = {"action": "week", "max_minutes": 30}
+        call = FakeClient([self.message(command)]).complete([])
+        for text, action in (
+            ("Составь неделю не больше получаса", "clarify"),
+            ("Неделя, каждое блюдо до 30 минут", "week"),
+            ("Неделя, приготовление одного блюда до 30 минут", "week"),
+            ("Блюда не дольше 30 минут каждое", "week"),
+        ):
+            with self.subTest(text=text):
+                parsed, _, error = decode(call, self.catalog, text)
+                self.assertIsNone(error)
+                self.assertEqual(parsed["action"], action)
+
     def test_preview_text_uses_real_result_and_requires_confirmation(self):
         message = self.message({"action": "week"})
         result = run_agent(

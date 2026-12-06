@@ -1,6 +1,7 @@
 """Bounded interpret/review workflow. No evaluation labels or free-form result claims."""
 
 import copy
+import re
 import time
 
 from mealweek.engine import COMMAND_SCHEMA, Session, canonical, validate_command
@@ -101,7 +102,7 @@ def request_context(public, catalog):
     }
 
 
-def decode(call, catalog):
+def decode(call, catalog, request_text=""):
     if call.get("error"):
         return None, None, call["error"]
     try:
@@ -121,6 +122,24 @@ def decode(call, catalog):
             and not {"day", "meal"} <= command.keys()
         ):
             return {"action": "clarify", "reason": "missing_target"}, ["incomplete_edit"], None
+        if (
+            isinstance(command, dict)
+            and command.get("action") == "week"
+            and "max_minutes" in command
+        ):
+            per_dish = re.search(
+                r"(?:кажд\w*|одн\w*|1)\s+(?:\w+\s+){0,2}(?:блюд|рецепт)\w*"
+                r"|\bна\s+(?:блюд|рецепт)\w*"
+                r"|\b(?:блюд|рецепт)\w*[^.!?;]{0,60}\bкажд\w*",
+                request_text,
+                re.IGNORECASE,
+            )
+            if not per_dish:
+                return (
+                    {"action": "clarify", "reason": "missing_time_scope"},
+                    ["time_scope_not_explicit"],
+                    None,
+                )
         notes = []
         if isinstance(command, dict) and command.get("action") in ("clarify", "refuse"):
             clarification = {"missing_target", "missing_time_scope", "missing_profile", "conflict"}
@@ -268,7 +287,7 @@ def run_agent(public, catalog, client):
             interpretation_tool(catalog),
         )
         calls.append(call)
-        command, validation_notes, error = decode(call, catalog)
+        command, validation_notes, error = decode(call, catalog, public["text"])
         outcome = session.prepare(command) if command else None
         trace.append(
             {
