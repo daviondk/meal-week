@@ -1,0 +1,195 @@
+"""Safety, isolation and inference-contract tests; no API or dataset downloads."""
+
+import copy
+import json
+import unittest
+
+from mealweek.engine import MEALS, Session, totals
+from mealweek.llm import run_case
+from mealweek.scoring import mcnemar, wilson
+
+
+def fixture():
+    nutrients = {"kcal": 100, "protein": 5, "fat": 2, "carbs": 15}
+    catalog = {
+        "ingredients": {"rice": {"nutrients": nutrients}, "sugar": {"nutrients": nutrients}},
+        "recipes": {},
+    }
+    for meal in MEALS:
+        r = {
+            "grams": {"rice": 100},
+            "family": meal,
+            "meal": meal,
+            "name": meal,
+            "taste": "neutral",
+            "minutes": 10,
+            "equipment": "stove",
+        }
+        catalog["recipes"][meal] = r
+        catalog["recipes"][meal + "_sweet"] = {
+            **r,
+            "taste": "sweet",
+            "grams": {"rice": 100, "sugar": 1},
+        }
+    plan = [
+        {"day": day, "meal": m, "recipe_id": m, "servings": 2, "cooked": False}
+        for day in range(1, 8)
+        for m in MEALS
+    ]
+    days, shopping = totals(plan, catalog)
+    state = {
+        "version": 1,
+        "plan": plan,
+        "shopping": shopping,
+        "history": [],
+        "profile": {"target": days[0], "exclude": [], "max_minutes": 20, "equipment": ["stove"]},
+    }
+    return catalog, state
+
+
+class EngineTests(unittest.TestCase):
+    def setUp(self):
+        self.catalog, self.state = fixture()
+        self.session = Session(self.state, self.catalog)
+        self.command = {"action": "edit", "day": 2, "meal": "breakfast", "taste": "sweet"}
+
+    def test_preview_does_not_save_and_updates_only_target(self):
+        result = self.session.prepare(self.command)
+        self.assertEqual(result["status"], "preview")
+        self.assertEqual(self.session.state, self.state)
+        changed = [s for s, old in zip(result["plan"], self.state["plan"], strict=True) if s != old]
+        self.assertEqual(len(changed), 1)
+        self.assertEqual((changed[0]["day"], changed[0]["meal"]), (2, "breakfast"))
+        self.assertAlmostEqual(result["shopping"]["sugar"], 2)
+
+    def test_profile_exclusion_cannot_be_overridden(self):
+        self.session.state["profile"]["exclude"] = ["sugar"]
+        self.assertEqual(self.session.prepare(self.command)["status"], "infeasible")
+
+    def test_day_limits_not_week_average(self):
+        self.catalog["recipes"]["breakfast_sweet"]["grams"]["sugar"] = 100
+        self.assertEqual(self.session.prepare(self.command)["status"], "infeasible")
+
+    def test_cooked_slot_is_locked(self):
+        self.session.state["plan"][3]["cooked"] = True
+        self.assertEqual(self.session.prepare(self.command)["reason"], "locked")
+
+    def test_unknown_ingredient_rejected(self):
+        self.assertEqual(
+            self.session.prepare({**self.command, "exclude": ["invented"]})["status"], "invalid"
+        )
+
+    def test_invalid_numbers_rejected(self):
+        for value in (float("nan"), float("inf"), -1, True, 10):
+            with self.subTest(value=value):
+                self.assertEqual(
+                    self.session.prepare({**self.command, "servings": value})["status"], "invalid"
+                )
+
+    def test_missing_target_does_not_pick_arbitrary_slot(self):
+        self.assertEqual(self.session.prepare({"action": "edit"})["status"], "invalid")
+
+    def test_confirmation_idempotency_and_atomic_snapshot(self):
+        result = self.session.prepare(self.command)
+        args = (result["preview_id"], 1, "operation")
+        self.assertEqual(self.session.confirm(*args)["status"], "confirmation_required")
+        self.assertEqual(self.session.state, self.state)
+        saved = self.session.confirm(*args, user_confirmed=True)
+        self.assertEqual(saved, self.session.confirm(*args, user_confirmed=True))
+        self.assertEqual(self.session.state["version"], 2)
+        self.assertEqual(self.session.state["shopping"], result["shopping"])
+
+    def test_conflict_cannot_write(self):
+        result = self.session.prepare(self.command)
+        self.session.state["version"] = 2
+        self.assertEqual(
+            self.session.confirm(result["preview_id"], 1, "x", user_confirmed=True)["status"],
+            "conflict",
+        )
+
+    def test_invalid_new_preview_does_not_leave_old_preview(self):
+        old = self.session.prepare(self.command)
+        self.session.prepare({"action": "garbage"})
+        self.assertEqual(
+            self.session.confirm(old["preview_id"], 1, "x", user_confirmed=True)["status"],
+            "unknown_preview",
+        )
+
+    def test_week_has_seven_complete_days(self):
+        result = self.session.prepare({"action": "week"})
+        self.assertEqual(result["status"], "preview")
+        self.assertEqual(len(result["plan"]), 21)
+        for day in result["days"]:
+            for name, value in day.items():
+                target = self.state["profile"]["target"][name]
+                self.assertLessEqual(
+                    abs(value - target), target * (0.05 if name == "kcal" else 0.1)
+                )
+
+
+class FakeClient:
+    def __init__(self, messages):
+        self.messages = iter(messages)
+        self.n = 0
+
+    def complete(self, messages, tools=None):
+        self.n += 1
+        return {
+            "response": {
+                "choices": [{"message": next(self.messages), "finish_reason": "stop"}],
+                "usage": {"cost": 0},
+            },
+            "seconds": 0,
+        }
+
+
+class InferenceTests(unittest.TestCase):
+    def setUp(self):
+        self.catalog, state = fixture()
+        self.public = {"text": "Составь неделю", "state": state}
+
+    def test_baseline_exactly_one_call(self):
+        client = FakeClient([{"role": "assistant", "content": '{"action":"week"}'}])
+        result = run_case(self.public, self.catalog, "baseline", client)
+        self.assertEqual(client.n, 1)
+        self.assertTrue(result["finished"])
+        self.assertEqual(result["outcome"]["status"], "preview")
+
+    def test_agent_runs_tool_before_final_response(self):
+        call = {
+            "id": "call1",
+            "type": "function",
+            "function": {"name": "prepare", "arguments": json.dumps({"action": "week"})},
+        }
+        client = FakeClient(
+            [
+                {"role": "assistant", "content": None, "tool_calls": [call]},
+                {"role": "assistant", "content": "Черновик готов"},
+            ]
+        )
+        result = run_case(self.public, self.catalog, "agent", client)
+        self.assertEqual(client.n, 2)
+        self.assertTrue(result["finished"])
+        self.assertTrue(result["state_unchanged"])
+
+    def test_no_fake_success_without_tool(self):
+        client = FakeClient([{"role": "assistant", "content": "Всё сохранено"}])
+        result = run_case(self.public, self.catalog, "agent", client)
+        self.assertEqual(result["error"], "no_prepare")
+
+    def test_no_gold_in_inputs(self):
+        original = copy.deepcopy(self.public)
+        client = FakeClient([{"role": "assistant", "content": '{"action":"week"}'}])
+        run_case(self.public, self.catalog, "baseline", client)
+        self.assertEqual(self.public, original)
+
+    def test_statistics_known_values(self):
+        lo, hi = wilson(8, 10)
+        self.assertAlmostEqual(lo, 0.49016, places=4)
+        self.assertAlmostEqual(hi, 0.94332, places=4)
+        self.assertEqual(mcnemar(0, 0), 1)
+        self.assertEqual(mcnemar(6, 0), 0.03125)
+
+
+if __name__ == "__main__":
+    unittest.main()
