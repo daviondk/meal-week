@@ -262,8 +262,8 @@ class ReviewedAgentTests(unittest.TestCase):
                     "id": "call",
                     "type": "function",
                     "function": {
-                        "name": "interpret_request",
-                        "arguments": json.dumps({"command": command, "evidence": evidence}),
+                        "name": "prepare",
+                        "arguments": json.dumps(command),
                     },
                 }
             ],
@@ -292,14 +292,12 @@ class ReviewedAgentTests(unittest.TestCase):
         self.assertEqual(result["outcome"]["status"], "infeasible")
         self.assertTrue(result["state_unchanged"])
 
-    def test_unquoted_target_is_not_accepted(self):
-        message = self.message(
-            {"action": "edit", "day": 1, "meal": "breakfast"}, {"day": "день 1", "meal": "завтрак"}
-        )
+    def test_unknown_command_argument_is_not_accepted(self):
+        message = self.message({"action": "edit", "day": 1, "meal": "breakfast", "target": 100}, {})
         call = FakeClient([message]).complete([])
         command, _, error = decode(call, "Сделай слаще", self.catalog)
         self.assertIsNone(command)
-        self.assertIn("evidence", error)
+        self.assertIn("unknown command field", error)
 
     def test_review_can_request_missing_target(self):
         first = self.message({"action": "edit", "day": 1, "meal": "breakfast"}, {})
