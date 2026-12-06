@@ -159,6 +159,28 @@ def report(name):
                 f"{r['prediction']['error'] or '—'} | {actions} |"
             )
         (DEST / "cases.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        import matplotlib
+
+        matplotlib.use("Agg")
+        from matplotlib import pyplot as plt
+
+        fig, axes = plt.subplots(1, 2, figsize=(9, 4), layout="constrained")
+        for i, method in enumerate(METHODS):
+            stats = result["methods"][method]
+            value = stats["passed"] / stats["n"]
+            lo, hi = stats["primary_wilson_95"]
+            axes[0].errorbar(i, value, yerr=[[value - lo], [hi - value]], fmt="o", capsize=6)
+            axes[1].scatter(
+                [i] * stats["n"],
+                [r["prediction"]["seconds"] for r in rows if r["method"] == method],
+                alpha=0.5,
+            )
+        for axis in axes:
+            axis.set_xticks([0, 1], ["Improved baseline", "Tool agent"])
+        axes[0].set(ylim=(0, 1.05), ylabel="Strict success", title="30 authored cases; 95% Wilson")
+        axes[1].set(ylabel="Episode wall time, seconds", title="Includes shared API pacing")
+        fig.savefig(DEST / "evaluation.png", dpi=150)
+        plt.close(fig)
     print(json.dumps(result, ensure_ascii=False))
 
 
