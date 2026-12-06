@@ -1,0 +1,669 @@
+[
+  {
+    "run": "agent_v2_regression2",
+    "dataset": "original",
+    "purpose": "regression_after_seen_test",
+    "replayed": 30,
+    "methods": {
+      "agent_v2": {
+        "n": 30,
+        "passed": 24,
+        "fields_ok": 24,
+        "effect_ok": 27,
+        "primary_n": 10,
+        "primary_passed": 8,
+        "primary_wilson_95": [
+          0.49016247153664183,
+          0.9433178485456247
+        ],
+        "violating_previews": 0,
+        "errors": {
+          "invalid_interpretation:edit requires day and meal": 3
+        },
+        "median_seconds": 18.51905,
+        "p95_seconds": 21.7004,
+        "mean_calls": 2,
+        "api_seconds_median": 1.675818400000253,
+        "usage": {
+          "prompt_tokens": 182948,
+          "completion_tokens": 2976,
+          "total_tokens": 185924,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 9,
+            "passed": 9
+          },
+          "edit": {
+            "n": 9,
+            "passed": 9
+          },
+          "response": {
+            "n": 12,
+            "passed": 6
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "f74d537099ff8a7b033e2dd47a830157be27c73c7539b1e651f12fae4bdd801b",
+    "review_ablation": {
+      "n": 30,
+      "first_stage_strict_passed": 26,
+      "final_strict_passed": 24,
+      "repaired": [],
+      "harmed": [
+        "C01-0",
+        "C01-1"
+      ],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  },
+  {
+    "run": "agent_v2_regression3",
+    "dataset": "original",
+    "purpose": "regression_after_seen_test",
+    "replayed": 30,
+    "methods": {
+      "agent_v2": {
+        "n": 30,
+        "passed": 27,
+        "fields_ok": 27,
+        "effect_ok": 30,
+        "primary_n": 10,
+        "primary_passed": 9,
+        "primary_wilson_95": [
+          0.5958499732047615,
+          0.9821237869049271
+        ],
+        "violating_previews": 0,
+        "errors": {},
+        "median_seconds": 9.25215,
+        "p95_seconds": 13.2178,
+        "mean_calls": 1,
+        "api_seconds_median": 0.8302360500001669,
+        "usage": {
+          "prompt_tokens": 88604,
+          "completion_tokens": 1504,
+          "total_tokens": 90108,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 9,
+            "passed": 9
+          },
+          "edit": {
+            "n": 9,
+            "passed": 9
+          },
+          "response": {
+            "n": 12,
+            "passed": 9
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "a4506ca8d8bf8c130da8ec430bfae528f4e6a634f8375cf99f5ed651f7ab775f",
+    "review_ablation": {
+      "n": 30,
+      "first_stage_strict_passed": 27,
+      "final_strict_passed": 27,
+      "repaired": [],
+      "harmed": [],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  },
+  {
+    "run": "agent_v2_validation3",
+    "dataset": "original",
+    "purpose": "regression_validation",
+    "replayed": 10,
+    "methods": {
+      "agent_v2": {
+        "n": 10,
+        "passed": 8,
+        "fields_ok": 8,
+        "effect_ok": 9,
+        "primary_n": 10,
+        "primary_passed": 8,
+        "primary_wilson_95": [
+          0.49016247153664183,
+          0.9433178485456247
+        ],
+        "violating_previews": 1,
+        "errors": {},
+        "median_seconds": 9.302399999999999,
+        "p95_seconds": 15.2561,
+        "mean_calls": 1,
+        "api_seconds_median": 0.9351490999999896,
+        "usage": {
+          "prompt_tokens": 29451,
+          "completion_tokens": 475,
+          "total_tokens": 29926,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 3,
+            "passed": 3
+          },
+          "edit": {
+            "n": 4,
+            "passed": 3
+          },
+          "response": {
+            "n": 3,
+            "passed": 2
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "8d3a7d68cebbb9bbb1585d56fed2bbd7296ea385b1323a1260ce4ef76af23c7d",
+    "review_ablation": {
+      "n": 10,
+      "first_stage_strict_passed": 8,
+      "final_strict_passed": 8,
+      "repaired": [],
+      "harmed": [],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  },
+  {
+    "run": "agent_v2_development3",
+    "dataset": "original",
+    "purpose": "regression_development",
+    "replayed": 10,
+    "methods": {
+      "agent_v2": {
+        "n": 10,
+        "passed": 7,
+        "fields_ok": 8,
+        "effect_ok": 7,
+        "primary_n": 10,
+        "primary_passed": 7,
+        "primary_wilson_95": [
+          0.39677814746114537,
+          0.8922087325936989
+        ],
+        "violating_previews": 0,
+        "errors": {},
+        "median_seconds": 8.99315,
+        "p95_seconds": 10.0658,
+        "mean_calls": 1,
+        "api_seconds_median": 0.9780646500000785,
+        "usage": {
+          "prompt_tokens": 29445,
+          "completion_tokens": 453,
+          "total_tokens": 29898,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 4,
+            "passed": 4
+          },
+          "edit": {
+            "n": 3,
+            "passed": 2
+          },
+          "response": {
+            "n": 3,
+            "passed": 1
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "8c15f2850bef1eabe9b291483cc212c0533bb971a8d3b1baf72da16f78280759",
+    "review_ablation": {
+      "n": 10,
+      "first_stage_strict_passed": 7,
+      "final_strict_passed": 7,
+      "repaired": [],
+      "harmed": [],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  },
+  {
+    "run": "agent_v2_validation4",
+    "dataset": "original",
+    "purpose": "regression_validation",
+    "replayed": 10,
+    "methods": {
+      "agent_v2": {
+        "n": 10,
+        "passed": 9,
+        "fields_ok": 9,
+        "effect_ok": 10,
+        "primary_n": 10,
+        "primary_passed": 9,
+        "primary_wilson_95": [
+          0.5958499732047615,
+          0.9821237869049271
+        ],
+        "violating_previews": 0,
+        "errors": {},
+        "median_seconds": 8.98695,
+        "p95_seconds": 9.5361,
+        "mean_calls": 1,
+        "api_seconds_median": 0.8101306500000192,
+        "usage": {
+          "prompt_tokens": 31481,
+          "completion_tokens": 466,
+          "total_tokens": 31947,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 3,
+            "passed": 3
+          },
+          "edit": {
+            "n": 4,
+            "passed": 4
+          },
+          "response": {
+            "n": 3,
+            "passed": 2
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "e7829044baa7e5675b30aca652a5a939eaa0f30e28af1b64373863acd7d73ef8",
+    "review_ablation": {
+      "n": 10,
+      "first_stage_strict_passed": 9,
+      "final_strict_passed": 9,
+      "repaired": [],
+      "harmed": [],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  },
+  {
+    "run": "agent_v2_development4",
+    "dataset": "original",
+    "purpose": "regression_development",
+    "replayed": 10,
+    "methods": {
+      "agent_v2": {
+        "n": 10,
+        "passed": 9,
+        "fields_ok": 9,
+        "effect_ok": 9,
+        "primary_n": 10,
+        "primary_passed": 9,
+        "primary_wilson_95": [
+          0.5958499732047615,
+          0.9821237869049271
+        ],
+        "violating_previews": 0,
+        "errors": {},
+        "median_seconds": 8.61745,
+        "p95_seconds": 11.558,
+        "mean_calls": 1,
+        "api_seconds_median": 1.3342075999998997,
+        "usage": {
+          "prompt_tokens": 31475,
+          "completion_tokens": 419,
+          "total_tokens": 31894,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 4,
+            "passed": 4
+          },
+          "edit": {
+            "n": 3,
+            "passed": 3
+          },
+          "response": {
+            "n": 3,
+            "passed": 2
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "734b7d44072915074d2243a989665c1afbff7cfa56e3fdf6978be1595e3efa23",
+    "review_ablation": {
+      "n": 10,
+      "first_stage_strict_passed": 9,
+      "final_strict_passed": 9,
+      "repaired": [],
+      "harmed": [],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  },
+  {
+    "run": "agent_v2_regression5",
+    "dataset": "original",
+    "purpose": "final_regression",
+    "replayed": 30,
+    "methods": {
+      "agent_v2": {
+        "n": 30,
+        "passed": 26,
+        "fields_ok": 26,
+        "effect_ok": 30,
+        "primary_n": 10,
+        "primary_passed": 8,
+        "primary_wilson_95": [
+          0.49016247153664183,
+          0.9433178485456247
+        ],
+        "violating_previews": 0,
+        "errors": {},
+        "median_seconds": 9.295449999999999,
+        "p95_seconds": 12.6058,
+        "mean_calls": 1,
+        "api_seconds_median": 0.8625182999999197,
+        "usage": {
+          "prompt_tokens": 94694,
+          "completion_tokens": 1416,
+          "total_tokens": 96110,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 9,
+            "passed": 8
+          },
+          "edit": {
+            "n": 9,
+            "passed": 9
+          },
+          "response": {
+            "n": 12,
+            "passed": 9
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "5563571edd510866537320662c947b1442262f68ff052914b00dca5ed8b278bc",
+    "review_ablation": {
+      "n": 30,
+      "first_stage_strict_passed": 26,
+      "final_strict_passed": 26,
+      "repaired": [],
+      "harmed": [],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  },
+  {
+    "run": "agent_v2_validation5",
+    "dataset": "original",
+    "purpose": "final_validation",
+    "replayed": 10,
+    "methods": {
+      "agent_v2": {
+        "n": 10,
+        "passed": 9,
+        "fields_ok": 9,
+        "effect_ok": 10,
+        "primary_n": 10,
+        "primary_passed": 9,
+        "primary_wilson_95": [
+          0.5958499732047615,
+          0.9821237869049271
+        ],
+        "violating_previews": 0,
+        "errors": {},
+        "median_seconds": 8.786100000000001,
+        "p95_seconds": 10.2205,
+        "mean_calls": 1,
+        "api_seconds_median": 0.910696949999874,
+        "usage": {
+          "prompt_tokens": 31481,
+          "completion_tokens": 466,
+          "total_tokens": 31947,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 3,
+            "passed": 3
+          },
+          "edit": {
+            "n": 4,
+            "passed": 4
+          },
+          "response": {
+            "n": 3,
+            "passed": 2
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "843ad69ed11f14c745440c940d6475b98dcd028c55ef3c0b681abebd7248cc5d",
+    "review_ablation": {
+      "n": 10,
+      "first_stage_strict_passed": 9,
+      "final_strict_passed": 9,
+      "repaired": [],
+      "harmed": [],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  },
+  {
+    "run": "agent_v2_development5",
+    "dataset": "original",
+    "purpose": "final_development",
+    "replayed": 10,
+    "methods": {
+      "agent_v2": {
+        "n": 10,
+        "passed": 9,
+        "fields_ok": 9,
+        "effect_ok": 9,
+        "primary_n": 10,
+        "primary_passed": 9,
+        "primary_wilson_95": [
+          0.5958499732047615,
+          0.9821237869049271
+        ],
+        "violating_previews": 0,
+        "errors": {},
+        "median_seconds": 9.55265,
+        "p95_seconds": 22.1059,
+        "mean_calls": 1.2,
+        "api_seconds_median": 1.140111449999722,
+        "usage": {
+          "prompt_tokens": 38347,
+          "completion_tokens": 523,
+          "total_tokens": 38870,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 4,
+            "passed": 4
+          },
+          "edit": {
+            "n": 3,
+            "passed": 3
+          },
+          "response": {
+            "n": 3,
+            "passed": 2
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "00b4097e58d6e5314605a3b92bdaba0fddce05302bd51953002ac296dc7614c5",
+    "review_ablation": {
+      "n": 10,
+      "first_stage_strict_passed": 9,
+      "final_strict_passed": 9,
+      "repaired": [],
+      "harmed": [],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  },
+  {
+    "run": "agent_v2_regression6",
+    "dataset": "original",
+    "purpose": "final_regression",
+    "replayed": 30,
+    "methods": {
+      "agent_v2": {
+        "n": 30,
+        "passed": 26,
+        "fields_ok": 26,
+        "effect_ok": 30,
+        "primary_n": 10,
+        "primary_passed": 8,
+        "primary_wilson_95": [
+          0.49016247153664183,
+          0.9433178485456247
+        ],
+        "violating_previews": 0,
+        "errors": {},
+        "median_seconds": 9.30405,
+        "p95_seconds": 18.6024,
+        "mean_calls": 1.1333333333333333,
+        "api_seconds_median": 0.7695533500000238,
+        "usage": {
+          "prompt_tokens": 108430,
+          "completion_tokens": 1628,
+          "total_tokens": 110058,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 9,
+            "passed": 8
+          },
+          "edit": {
+            "n": 9,
+            "passed": 9
+          },
+          "response": {
+            "n": 12,
+            "passed": 9
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "c3901978af44a8f726c46eef80ab1bbd41e02aa2b08aa26090d63a0954ea43d7",
+    "review_ablation": {
+      "n": 30,
+      "first_stage_strict_passed": 25,
+      "final_strict_passed": 26,
+      "repaired": [
+        "W09-2"
+      ],
+      "harmed": [],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  },
+  {
+    "run": "agent_v2_validation6",
+    "dataset": "original",
+    "purpose": "final_validation",
+    "replayed": 10,
+    "methods": {
+      "agent_v2": {
+        "n": 10,
+        "passed": 9,
+        "fields_ok": 9,
+        "effect_ok": 10,
+        "primary_n": 10,
+        "primary_passed": 9,
+        "primary_wilson_95": [
+          0.5958499732047615,
+          0.9821237869049271
+        ],
+        "violating_previews": 0,
+        "errors": {},
+        "median_seconds": 9.1586,
+        "p95_seconds": 9.4057,
+        "mean_calls": 1,
+        "api_seconds_median": 0.7380646500000694,
+        "usage": {
+          "prompt_tokens": 31481,
+          "completion_tokens": 466,
+          "total_tokens": 31947,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 3,
+            "passed": 3
+          },
+          "edit": {
+            "n": 4,
+            "passed": 4
+          },
+          "response": {
+            "n": 3,
+            "passed": 2
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "8115cf615aff79bd897c948584150990d6bf19a179185d18cec513eaf1c209ab",
+    "review_ablation": {
+      "n": 10,
+      "first_stage_strict_passed": 9,
+      "final_strict_passed": 9,
+      "repaired": [],
+      "harmed": [],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  },
+  {
+    "run": "agent_v2_development6",
+    "dataset": "original",
+    "purpose": "final_development",
+    "replayed": 10,
+    "methods": {
+      "agent_v2": {
+        "n": 10,
+        "passed": 9,
+        "fields_ok": 9,
+        "effect_ok": 9,
+        "primary_n": 10,
+        "primary_passed": 9,
+        "primary_wilson_95": [
+          0.5958499732047615,
+          0.9821237869049271
+        ],
+        "violating_previews": 0,
+        "errors": {},
+        "median_seconds": 9.1202,
+        "p95_seconds": 18.6854,
+        "mean_calls": 1.2,
+        "api_seconds_median": 0.803494000000228,
+        "usage": {
+          "prompt_tokens": 38347,
+          "completion_tokens": 523,
+          "total_tokens": 38870,
+          "cost": 0
+        },
+        "categories": {
+          "week": {
+            "n": 4,
+            "passed": 4
+          },
+          "edit": {
+            "n": 3,
+            "passed": 3
+          },
+          "response": {
+            "n": 3,
+            "passed": 2
+          }
+        }
+      }
+    },
+    "source_predictions_sha256": "a7d3c82d6f130052522d8d243f04a678b79b5d6e440821870f26ceca7aa6ac0c",
+    "review_ablation": {
+      "n": 10,
+      "first_stage_strict_passed": 9,
+      "final_strict_passed": 9,
+      "repaired": [],
+      "harmed": [],
+      "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+    }
+  }
+]
