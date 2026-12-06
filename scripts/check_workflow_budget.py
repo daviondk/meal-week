@@ -1,5 +1,6 @@
 """Exploratory rerun with a larger budget; reuse the frozen baseline transparently."""
 
+import argparse
 import copy
 import json
 import random
@@ -50,6 +51,14 @@ def summarize(folder, cases, catalog, original):
         "methods": {m: describe(rs) for m, rs in cohorts.items()},
         "paired": {},
     }
+    blocked = sum(r["prediction"]["error"] == "http_429" for r in rows)
+    result["comparison_valid"] = not blocked
+    result["rate_limited_episodes"] = blocked
+    if blocked:
+        result["interpretation"] = (
+            "API availability limited this run. Operational failures are retained; "
+            "do not interpret pass rate or differences as model quality or budget effect."
+        )
     for method, rs in cohorts.items():
         result["methods"][method]["categories"] = {
             cat: {
@@ -59,6 +68,8 @@ def summarize(folder, cases, catalog, original):
             for cat in sorted({c["category"] for c in cases})
         }
     for control in ("agent_6", "baseline_v3"):
+        if blocked:
+            break
         indexed = {r["id"]: r for r in cohorts[control]}
         counts = Counter((indexed[r["id"]]["score"]["passed"], r["score"]["passed"]) for r in rows)
         better, worse = counts[(False, True)], counts[(True, False)]
@@ -95,6 +106,13 @@ def summarize(folder, cases, catalog, original):
     from matplotlib import pyplot as plt
 
     fig, axis = plt.subplots(figsize=(7, 4), layout="constrained")
+    if blocked:
+        axis.bar(["No rate-limit error", "Rate limited"], [len(rows) - blocked, blocked])
+        axis.set(ylabel="Episodes", title="Budget comparison unavailable: API quota exhausted")
+        fig.savefig(folder / "evaluation.png", dpi=150)
+        plt.close(fig)
+        print(json.dumps(result, ensure_ascii=False))
+        return
     for i, method in enumerate(cohorts):
         stats = result["methods"][method]
         p = stats["passed"] / stats["n"]
@@ -113,7 +131,13 @@ def summarize(folder, cases, catalog, original):
 
 
 def main():
-    folder = DEST / "runs/budget12"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run-id", default="budget12")
+    parser.add_argument("--report", action="store_true")
+    args = parser.parse_args()
+    if Path(args.run_id).name != args.run_id:
+        parser.error("Run ID must be a simple directory name")
+    folder = DEST / "runs" / args.run_id
     catalog, _, _ = load_inputs()
     cases = build_cases(catalog, "test")
     original = [
@@ -122,7 +146,7 @@ def main():
     ]
     if len(original) != 60:
         raise ValueError("Complete the original frozen comparison first")
-    if "--report" in sys.argv:
+    if args.report:
         summarize(folder, cases, catalog, original)
         return
     if folder.exists():
