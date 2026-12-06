@@ -151,6 +151,11 @@ class Session:
         if command["action"] == "week" and any(s.get("cooked") for s in self.state["plan"]):
             return {"status": "refuse", "reason": "locked"}
         profile = self.state["profile"]
+        recent_families = {
+            self.catalog["recipes"][k]["family"]
+            for k in self.state.get("history", [])
+            if k in self.catalog["recipes"]
+        }
         excluded = set(profile.get("exclude", [])) | set(command.get("exclude", []))
         max_minutes = min(profile.get("max_minutes", 60), command.get("max_minutes", 60))
         candidates = []
@@ -159,7 +164,7 @@ class Session:
                 continue
             if r["minutes"] > max_minutes or r["equipment"] not in profile["equipment"]:
                 continue
-            if command.get("avoid_history") and key in self.state.get("history", []):
+            if command.get("avoid_history") and r["family"] in recent_families:
                 continue
             if command.get("recipe_id") and key != command["recipe_id"]:
                 continue

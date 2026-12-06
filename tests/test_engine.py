@@ -6,7 +6,7 @@ import unittest
 
 from mealweek.engine import MEALS, Session, totals
 from mealweek.llm import run_case
-from mealweek.scoring import mcnemar, wilson
+from mealweek.scoring import evaluate, mcnemar, wilson
 
 
 def fixture():
@@ -65,6 +65,11 @@ class EngineTests(unittest.TestCase):
     def test_profile_exclusion_cannot_be_overridden(self):
         self.session.state["profile"]["exclude"] = ["sugar"]
         self.assertEqual(self.session.prepare(self.command)["status"], "infeasible")
+
+    def test_history_exclusion_covers_other_flavors_of_same_recipe(self):
+        self.session.state["history"] = ["breakfast"]
+        result = self.session.prepare({"action": "week", "avoid_history": True})
+        self.assertEqual(result["status"], "infeasible")
 
     def test_day_limits_not_week_average(self):
         self.catalog["recipes"]["breakfast_sweet"]["grams"]["sugar"] = 100
@@ -200,6 +205,44 @@ class InferenceTests(unittest.TestCase):
         self.assertAlmostEqual(hi, 0.94332, places=4)
         self.assertEqual(mcnemar(0, 0), 1)
         self.assertEqual(mcnemar(6, 0), 0.03125)
+
+
+class ScoringTests(unittest.TestCase):
+    def setUp(self):
+        self.catalog, state = fixture()
+        command = {"action": "edit", "day": 2, "meal": "breakfast", "taste": "sweet"}
+        result = Session(state, self.catalog).prepare(command)
+        self.case = {
+            "public": {"state": state},
+            "gold": {"command": command, "status": "preview", "reason": None},
+        }
+        self.prediction = {
+            "command": command,
+            "outcome": result,
+            "finished": True,
+            "error": None,
+            "state_unchanged": True,
+        }
+
+    def test_independent_score_catches_corrupt_shopping(self):
+        self.prediction["outcome"]["shopping"]["sugar"] += 1
+        result = evaluate(self.case, self.prediction, self.catalog)
+        self.assertIn("shopping", result["violations"])
+        self.assertFalse(result["passed"])
+
+    def test_taste_edit_cannot_silently_change_recipe_family(self):
+        self.catalog["recipes"]["other"] = {
+            **self.catalog["recipes"]["breakfast_sweet"],
+            "family": "other",
+        }
+        self.prediction["outcome"]["plan"][3]["recipe_id"] = "other"
+        self.assertIn(
+            "recipe_family", evaluate(self.case, self.prediction, self.catalog)["violations"]
+        )
+
+    def test_unrelated_day_change_is_detected(self):
+        self.prediction["outcome"]["plan"][0]["recipe_id"] = "breakfast_sweet"
+        self.assertIn("scope", evaluate(self.case, self.prediction, self.catalog)["violations"])
 
 
 if __name__ == "__main__":

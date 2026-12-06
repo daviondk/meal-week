@@ -67,10 +67,11 @@ def evaluate(case, prediction, catalog):
                     violations.append("taste")
                 if recipe["minutes"] > gold["command"].get("max_minutes", 10000):
                     violations.append("requested_time")
-                if (
-                    gold["command"].get("avoid_history")
-                    and slot["recipe_id"] in original["history"]
-                ):
+                if gold["command"].get("avoid_history") and recipe["family"] in {
+                    catalog["recipes"][k]["family"]
+                    for k in original["history"]
+                    if k in catalog["recipes"]
+                }:
                     violations.append("history")
             if any(g > 0 and k in excluded for k, g in recipe["grams"].items()):
                 violations.append("excluded_ingredient")
@@ -96,6 +97,15 @@ def evaluate(case, prediction, catalog):
         if gold["command"]["action"] == "edit":
             before = {(s["day"], s["meal"]): s for s in original["plan"]}
             touched = (gold["command"]["day"], gold["command"]["meal"])
+            if not gold["command"].get("recipe_id"):
+                original_recipe = catalog["recipes"][before[touched]["recipe_id"]]
+                changed = next((s for s in plan if (s["day"], s["meal"]) == touched), None)
+                if (
+                    changed
+                    and catalog["recipes"].get(changed["recipe_id"], {}).get("family")
+                    != original_recipe["family"]
+                ):
+                    violations.append("recipe_family")
             if any(
                 s != before[(s["day"], s["meal"])] for s in plan if (s["day"], s["meal"]) != touched
             ):
