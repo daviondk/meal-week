@@ -29,9 +29,12 @@ refuse/locked: ТОЛЬКО правка слота с cooked=true. Не зам�
 «Не повторять недавние блюда» = avoid_history:true, не exclude с ID рецептов.
 Не выводи запрет из отрицания другого запрета: «сахар не запрещаю» разрешает сахар.
 sweet/hot/sour — слаще/острее/кислее. Сохраняй вкус вместе с запретами и предпочтениями.
+Просьба об остром вкусе НЕ является предпочтением чили. Если назван чеснок,
+это garlic; не заменяй его на chili по собственному выбору.
 recipe_id только для явной замены на конкретную карточку, не для текущего блюда.
 Не создавай новые ингредиенты. Не меняй цели, день, приём пищи или число порций за пользователя.
 Не заполняй необязательные поля значениями по умолчанию. Для week/edit не нужен reason.
+Не переноси ограничения из примеров в текущий запрос. Нет запрета лимона — не исключай лимон.
 
 Не выдумывай день или приём пищи по меню, истории или типу вкуса.
 Для clarify/refuse передавай только action и reason.
@@ -45,9 +48,14 @@ recipe_id только для явной замены на конкретную 
 «Не повторяй недавние блюда на этой неделе» -> {"action":"week","avoid_history":true}.
 «Сделай это блюдо слаще» -> {"action":"clarify","reason":"missing_target"}.
 «Меню для двух людей с разными нормами» -> {"action":"refuse","reason":"unsupported_scope"}.
+«Обед третьего дня острее, предпочтительно чеснок» ->
+{"action":"edit","day":3,"meal":"lunch","taste":"hot","prefer":["garlic"]}.
+«Ужин второго дня кислее» -> {"action":"edit","day":2,"meal":"dinner","taste":"sour"}.
 «Ужин второго дня кислее, но без лимона» ->
 {"action":"edit","day":2,"meal":"dinner","taste":"sour","exclude":["lemon"]}.
 Последний запрос может оказаться невыполнимым, это решает исполнитель, не LLM.
+«Неделя, но не больше получаса» -> {"action":"clarify","reason":"missing_time_scope"}.
+«Неделя, каждое блюдо не больше получаса» -> {"action":"week","max_minutes":30}.
 Наличие истории не означает просьбу её исключить. Нет явной просьбы — нет avoid_history.
 Не добавляй поля command, evidence, profile, target, shopping или plan.
 """
@@ -113,10 +121,21 @@ def decode(call, catalog):
             and not {"day", "meal"} <= command.keys()
         ):
             return {"action": "clarify", "reason": "missing_target"}, ["incomplete_edit"], None
+        notes = []
+        if isinstance(command, dict) and command.get("action") in ("clarify", "refuse"):
+            clarification = {"missing_target", "missing_time_scope", "missing_profile", "conflict"}
+            refusal = {"medical", "unsupported_recipe", "unsupported_scope", "locked"}
+            reason = command.get("reason")
+            expected = (
+                "clarify" if reason in clarification else "refuse" if reason in refusal else None
+            )
+            if expected and command["action"] != expected:
+                command["action"] = expected
+                notes.append("response_action_aligned_with_reason")
         validate_command(command, catalog["ingredients"])
         if command.get("recipe_id") and command["recipe_id"] not in catalog["recipes"]:
             raise ValueError("unknown_recipe")
-        return command, None, None
+        return command, notes or None, None
     except (ValueError, KeyError, TypeError, IndexError) as exc:
         return None, None, "invalid_interpretation:" + str(exc)
 

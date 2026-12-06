@@ -322,6 +322,16 @@ class ReviewedAgentTests(unittest.TestCase):
         self.assertTrue(result["finished"])
         self.assertTrue(result["state_unchanged"])
 
+    def test_conflict_requires_clarification_not_terminal_refusal(self):
+        message = self.message({"action": "refuse", "reason": "conflict"})
+        result = run_agent(
+            {"text": "Взаимоисключающие условия", "state": self.state},
+            self.catalog,
+            FakeClient([message]),
+        )
+        self.assertEqual(result["command"]["action"], "clarify")
+        self.assertEqual(result["outcome"]["reason"], "conflict")
+
     def test_preview_text_uses_real_result_and_requires_confirmation(self):
         message = self.message({"action": "week"})
         result = run_agent(

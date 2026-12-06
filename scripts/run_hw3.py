@@ -110,6 +110,7 @@ def main():
         "split": args.split,
         "methods": args.methods,
         "max_calls": args.max_calls,
+        "method_max_calls": {"baseline": 1, "agent": args.max_calls, "agent_v2": 2},
         "temperature": 0,
         "max_tokens": 1200,
         "reasoning": False,
