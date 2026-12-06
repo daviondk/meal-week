@@ -292,6 +292,28 @@ class ReviewedAgentTests(unittest.TestCase):
         self.assertEqual(result["outcome"]["status"], "infeasible")
         self.assertTrue(result["state_unchanged"])
 
+    def test_unaccounted_ingredient_triggers_focused_review(self):
+        first = self.message({"action": "week"})
+        second = self.message({"action": "week", "exclude": ["sugar"]})
+        client = FakeClient([first, second])
+        result = run_agent(
+            {"text": "Составь неделю без сахара", "state": self.state}, self.catalog, client
+        )
+        self.assertEqual(client.n, 2)
+        self.assertEqual(result["command"]["exclude"], ["sugar"])
+        self.assertTrue(result["interpretations"][0]["audit_warnings"])
+
+    def test_allowed_ingredient_is_not_automatically_added_as_preference(self):
+        message = self.message({"action": "week"})
+        result = run_agent(
+            {"text": "Составь неделю, сахар разрешаю", "state": self.state},
+            self.catalog,
+            FakeClient([message, message]),
+        )
+        self.assertNotIn("prefer", result["command"])
+        self.assertNotIn("exclude", result["command"])
+        self.assertTrue(result["finished"])
+
     def test_unknown_command_argument_is_not_accepted(self):
         message = self.message({"action": "edit", "day": 1, "meal": "breakfast", "target": 100})
         call = FakeClient([message]).complete([])

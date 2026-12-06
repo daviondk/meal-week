@@ -68,8 +68,60 @@ REVIEW_POLICY = (
 Верни ПОЛНУЮ исправленную плоскую команду prepare, даже если всё было правильно.
 Доверяй исходному запросу, а не первой интерпретации. Ошибка invalid требует исправить
 аргументы, не ослабить запрос. infeasible — допустимый итог, не повод делать запрос проще.
+Если audit_warnings сообщает об ингредиенте, сверь его роль: запрет, предпочтение,
+разрешение или название блюда. Не превращай простое разрешение в предпочтение.
+Не пропускай явно высказанное предпочтение. Удали запреты, которых пользователь не задавал.
 """
 )
+
+# Small vocabulary for the current catalog. These are review triggers, not labels
+# or rules deciding whether a mention is a ban or a preference.
+INGREDIENT_MENTIONS = {
+    "banana": r"банан",
+    "sugar": r"сахар",
+    "garlic": r"чеснок",
+    "chili": r"чили",
+    "lemon": r"лимон",
+    "tomato": r"помидор|томат",
+    "cucumber": r"огур",
+    "strawberry": r"клубник",
+    "carrot": r"морков",
+    "egg": r"яйц|яиц",
+    "yogurt": r"йогурт",
+    "oats": r"овсян",
+    "rice": r"\bрис\w*",
+    "oil": r"масл",
+    "apple": r"яблок",
+}
+
+
+def ingredient_review_warnings(text, command, catalog):
+    if not command or command.get("action") not in ("week", "edit"):
+        return []
+    mentioned = {
+        k
+        for k, pattern in INGREDIENT_MENTIONS.items()
+        if k in catalog["ingredients"]
+        and (
+            re.search(pattern, text, re.IGNORECASE)
+            or re.search(r"\b" + re.escape(k) + r"\b", text, re.IGNORECASE)
+        )
+    }
+    assigned = set(command.get("exclude", [])) | set(command.get("prefer", []))
+    recipe = catalog["recipes"].get(command.get("recipe_id"))
+    if recipe:
+        mentioned -= set(recipe["grams"])
+    warnings = []
+    if mentioned - assigned:
+        warnings.append(
+            "Check the role of mentioned ingredients: " + ", ".join(sorted(mentioned - assigned))
+        )
+    if assigned - mentioned and not recipe:
+        warnings.append(
+            "Check ingredients absent from literal wording: "
+            + ", ".join(sorted(assigned - mentioned))
+        )
+    return warnings
 
 
 def interpretation_tool(catalog):
@@ -268,7 +320,7 @@ def render_result(command, outcome, catalog):
 
 
 def run_agent(public, catalog, client):
-    """Prepare once; use feedback for one repair only if parsing/execution was invalid."""
+    """Prepare once; review only invalid output or unaccounted ingredient mentions."""
     session = Session(public["state"], catalog)
     before = copy.deepcopy(session.state)
     context = request_context(public, catalog)
@@ -289,12 +341,14 @@ def run_agent(public, catalog, client):
         calls.append(call)
         command, validation_notes, error = decode(call, catalog, public["text"])
         outcome = session.prepare(command) if command else None
+        warnings = ingredient_review_warnings(public["text"], command, catalog)
         trace.append(
             {
                 "stage": "interpret" if not stage else "review",
                 "command": command,
                 "validation_notes": validation_notes,
                 "error": error,
+                "audit_warnings": warnings,
                 "executor": {
                     k: v
                     for k, v in (outcome or {}).items()
@@ -304,7 +358,7 @@ def run_agent(public, catalog, client):
         )
         if call.get("error"):
             break
-        if not error and outcome is not None and outcome["status"] != "invalid":
+        if not error and outcome is not None and outcome["status"] != "invalid" and not warnings:
             break
     finished = not error and outcome is not None and outcome["status"] != "invalid"
     if not finished and not error:
