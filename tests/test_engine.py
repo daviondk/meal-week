@@ -74,6 +74,15 @@ class EngineTests(unittest.TestCase):
         self.session.state["plan"][3]["cooked"] = True
         self.assertEqual(self.session.prepare(self.command)["reason"], "locked")
 
+    def test_week_cannot_replace_cooked_slots(self):
+        self.session.state["plan"][0]["cooked"] = True
+        self.assertEqual(self.session.prepare({"action": "week"})["reason"], "locked")
+
+    def test_zero_amount_is_not_an_excluded_ingredient(self):
+        self.catalog["recipes"]["breakfast"]["grams"]["sugar"] = 0
+        result = self.session.search(exclude=["sugar"], meal="breakfast")
+        self.assertEqual([x["recipe_id"] for x in result], ["breakfast"])
+
     def test_unknown_ingredient_rejected(self):
         self.assertEqual(
             self.session.prepare({**self.command, "exclude": ["invented"]})["status"], "invalid"
@@ -98,6 +107,8 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(saved, self.session.confirm(*args, user_confirmed=True))
         self.assertEqual(self.session.state["version"], 2)
         self.assertEqual(self.session.state["shopping"], result["shopping"])
+        different = self.session.confirm("other", 2, "operation", user_confirmed=True)
+        self.assertEqual(different["status"], "operation_conflict")
 
     def test_conflict_cannot_write(self):
         result = self.session.prepare(self.command)

@@ -24,11 +24,26 @@ max_minutes означает полное время ОДНОГО блюда. П
 missing_profile — отсутствуют цели или неясен профиль; conflict — взаимоисключающие требования;
 medical — лечебные назначения; unsupported_recipe — создание блюда вне каталога;
 unsupported_scope — покупки, фото и другие неподдерживаемые функции; locked — приготовленное блюдо.
+Семейное меню для нескольких людей с разными нормами также вне поддерживаемого объёма.
 Неподдерживаемые операции требуют refuse. Нехватка сведений и противоречия требуют clarify.
 Недостижимость целей в каталоге определяет исполнитель после команды, не гадай её заранее.
 Схема команды: """ + canonical(COMMAND_SCHEMA)
 
-BASELINE_PROMPT = COMMON + "\nВерни только JSON команды, без Markdown и без объяснений."
+COMMON += """
+В команду не входят plan, profile, shopping или готовый список блюд. Их строит исполнитель.
+recipe_id нужен только при явной замене на конкретный рецепт из каталога, не для указания
+текущего блюда при правке вкуса. Невозможные сочетания ингредиентов также передавай как
+week/edit со всеми exclude: исполнитель определит infeasible. Это не unsupported_scope.
+Если пользователь предпочитает продукт, обязательно заполни prefer его ID.
+Примеры команд для разработки:
+«Новая неделя, предпочитаю помидоры» -> {"action":"week","prefer":["tomato"]}.
+«Ужин второго дня кислее» -> {"action":"edit","day":2,"meal":"dinner","taste":"sour"}.
+«Неделя без яиц и йогурта» -> {"action":"week","exclude":["egg","yogurt"]}.
+Не записывай reason для week/edit. Если выбрана причина missing_* или conflict,
+action должен быть clarify. Не путай запрет продукта с предпочтением.
+В каждой просьбе о вкусе передавай taste даже при заполненном prefer.
+"""
+BASELINE_PROMPT = COMMON + "\nВызови prepare ровно один раз с извлечённой командой."
 AGENT_PROMPT = (
     COMMON
     + """
@@ -99,6 +114,8 @@ class Client:
         }
         if tools:
             payload["tools"] = tools
+            if len(tools) == 1:
+                payload["tool_choice"] = {"type": "function", "function": {"name": "prepare"}}
         headers = {"Content-Type": "application/json"}
         if self.key:
             headers["Authorization"] = "Bearer " + self.key
@@ -124,7 +141,13 @@ def run_case(public, catalog, method, client, max_calls=4):
     before = copy.deepcopy(session.state)
     messages = [
         {"role": "system", "content": BASELINE_PROMPT if method == "baseline" else AGENT_PROMPT},
-        {"role": "user", "content": canonical({"catalog": catalog, **public})},
+        {
+            "role": "user",
+            "content": "Доступные данные:\n"
+            + canonical({"catalog": catalog, "state": public["state"]})
+            + "\n\nТекущий запрос пользователя:\n"
+            + public["text"],
+        },
     ]
     calls = []
     outcome = None
@@ -134,7 +157,7 @@ def run_case(public, catalog, method, client, max_calls=4):
     finished = False
     start = time.perf_counter()
     for _ in range(1 if method == "baseline" else max_calls):
-        call = client.complete(messages, TOOLS if method == "agent" else None)
+        call = client.complete(messages, TOOLS if method == "agent" else TOOLS[:1])
         calls.append(call)
         if "error" in call:
             error = call["error"]
@@ -147,9 +170,15 @@ def run_case(public, catalog, method, client, max_calls=4):
                 error = "truncated"
                 break
             if method == "baseline":
-                command = parse_json(message["content"])
+                requested = message.get("tool_calls") or []
+                if requested:
+                    if len(requested) != 1 or requested[0]["function"]["name"] != "prepare":
+                        raise ValueError("baseline must produce exactly one prepare command")
+                    command = parse_json(requested[0]["function"]["arguments"])
+                else:
+                    command = parse_json(message["content"])
                 outcome = session.prepare(command)
-                text = message["content"]
+                text = message.get("content") or canonical(command)
                 finished = True
                 break
             # Only documented assistant fields are returned in subsequent requests.

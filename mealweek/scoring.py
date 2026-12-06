@@ -55,6 +55,13 @@ def evaluate(case, prediction, catalog):
             )
             excluded = set(original["profile"].get("exclude", []))
             if target_slot:
+                if (
+                    gold["command"]["action"] == "edit"
+                    and gold["command"].get("prefer")
+                    and gold.get("recipe_id")
+                    and slot["recipe_id"] != gold["recipe_id"]
+                ):
+                    violations.append("preferred_edit")
                 excluded.update(gold["command"].get("exclude", []))
                 if gold["command"].get("taste") and recipe["taste"] != gold["command"]["taste"]:
                     violations.append("taste")

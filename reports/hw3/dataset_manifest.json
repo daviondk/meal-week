@@ -1,7 +1,7 @@
 {
   "source_sha256": "5ccc25ec2777a8982fbb61378a42f415316173eb11e48c9a8ba4cb19f5a4f29c",
   "catalog_sha256": "98981d61245aa64efdacd97bf4f2efd2fe263dc4d8e9c440d84ca02e1a464338",
-  "cases_sha256": "cdecefc82edf58a49c4449a798653bf4be9116478a84ee9842870e701f07cb66",
+  "cases_sha256": "35ae6c0be0526534efb95d40cf25029dcff6e7edc471bfbcc2e79cf7fa21c212",
   "cases": 90,
   "families": 30,
   "recipes": 44,

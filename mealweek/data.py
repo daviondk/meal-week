@@ -2,6 +2,8 @@
 
 import copy
 import json
+import math
+from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -41,6 +43,10 @@ def build_catalog():
                 )
     if any(set(v["nutrients"]) != set(NUTRIENTS) for v in ingredients.values()):
         raise ValueError("incomplete ingredient nutrients")
+    if any(
+        not math.isfinite(n) or n < 0 for v in ingredients.values() for n in v["nutrients"].values()
+    ):
+        raise ValueError("invalid nutrient value")
     recipes = {}
     specs = [
         (
@@ -390,9 +396,9 @@ FAMILIES = [
     (
         "C10",
         "test",
-        "clarify",
+        "refuse",
         "Подготовь неделю на двоих с разными нормами, не знаю, чьи цели использовать.",
-        {"reason": "missing_profile"},
+        {"reason": "unsupported_scope"},
     ),
 ]
 
@@ -403,7 +409,7 @@ def build_cases(catalog):
         for variant in range(3):
             day = 2 + variant * 2
             state = initial_state(catalog, variant)
-            if family in ("C03", "C10"):
+            if family == "C03":
                 state["profile"]["target"] = None
             if family == "C07":
                 next(s for s in state["plan"] if s["day"] == day and s["meal"] == "dinner")[
@@ -450,6 +456,14 @@ def prepare():
     OUT.mkdir(parents=True, exist_ok=True)
     catalog = build_catalog()
     cases = build_cases(catalog)
+    if len({c["id"] for c in cases}) != len(cases):
+        raise ValueError("duplicate case IDs")
+    if Counter(c["split"] for c in cases) != {"dev": 30, "val": 30, "test": 30}:
+        raise ValueError("unexpected split sizes")
+    for family in {c["family"] for c in cases}:
+        group = [c for c in cases if c["family"] == family]
+        if len({c["split"] for c in group}) != 1 or sum(c["primary"] for c in group) != 1:
+            raise ValueError("family leakage or ambiguous primary case")
     for name, value in (("catalog.json", catalog), ("cases.json", cases)):
         (OUT / name).write_text(
             json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

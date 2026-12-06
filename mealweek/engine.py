@@ -133,7 +133,7 @@ class Session:
                 "grams": r["grams"],
             }
             for k, r in self.catalog["recipes"].items()
-            if not forbidden.intersection(r["grams"])
+            if not forbidden.intersection(k for k, g in r["grams"].items() if g > 0)
             and (meal is None or r["meal"] == meal)
             and (taste is None or r["taste"] == taste)
         ]
@@ -148,6 +148,8 @@ class Session:
             return {"status": command["action"], "reason": command["reason"]}
         if not self.state["profile"].get("target"):
             return {"status": "clarify", "reason": "missing_profile"}
+        if command["action"] == "week" and any(s.get("cooked") for s in self.state["plan"]):
+            return {"status": "refuse", "reason": "locked"}
         profile = self.state["profile"]
         excluded = set(profile.get("exclude", [])) | set(command.get("exclude", []))
         max_minutes = min(profile.get("max_minutes", 60), command.get("max_minutes", 60))
@@ -188,7 +190,13 @@ class Session:
             ]
             candidates.sort(
                 key=lambda k: (
-                    -len(preferred.intersection(self.catalog["recipes"][k]["grams"])),
+                    -len(
+                        preferred.intersection(
+                            ingredient
+                            for ingredient, grams in self.catalog["recipes"][k]["grams"].items()
+                            if grams > original["grams"].get(ingredient, 0)
+                        )
+                    ),
                     sum(
                         abs(
                             self.catalog["recipes"][k]["grams"].get(i, 0)
@@ -227,11 +235,13 @@ class Session:
                 "candidate_count": len(candidates),
             }
         counts = Counter()
+        family_counts = Counter()
         plan = []
         for day in range(1, 8):
             keys = min(
                 feasible,
                 key=lambda ks: (
+                    sum(family_counts[self.catalog["recipes"][k]["family"]] for k in ks),
                     sum(counts[k] for k in ks),
                     -sum(
                         len(preferred.intersection(self.catalog["recipes"][k]["grams"])) for k in ks
@@ -244,6 +254,7 @@ class Session:
                     {"day": day, "meal": m, "recipe_id": k, "servings": servings, "cooked": False}
                 )
                 counts[k] += 1
+                family_counts[self.catalog["recipes"][k]["family"]] += 1
         days, shopping = totals(plan, self.catalog)
         return self._preview(plan, days, shopping, command)
 
@@ -265,7 +276,10 @@ class Session:
         if not user_confirmed:
             return {"status": "confirmation_required"}
         if operation_id in self.operations:
-            return copy.deepcopy(self.operations[operation_id])
+            previous = self.operations[operation_id]
+            if previous["request"] != (preview_id, version):
+                return {"status": "operation_conflict"}
+            return copy.deepcopy(previous["result"])
         if not self.preview or self.preview["preview_id"] != preview_id:
             return {"status": "unknown_preview"}
         if version != self.state["version"] or version != self.preview["base_version"]:
@@ -278,6 +292,6 @@ class Session:
             "version": version + 1,
         }
         result = {"status": "saved", "version": self.state["version"]}
-        self.operations[operation_id] = result
+        self.operations[operation_id] = {"request": (preview_id, version), "result": result}
         self.preview = None
         return copy.deepcopy(result)
