@@ -93,7 +93,7 @@ def request_context(public, catalog):
     }
 
 
-def decode(call, text, catalog):
+def decode(call, catalog):
     if call.get("error"):
         return None, None, call["error"]
     try:
@@ -104,6 +104,15 @@ def decode(call, text, catalog):
         if len(tools) != 1 or tools[0]["function"]["name"] != "prepare":
             return None, None, "expected_prepare"
         command = parse_json(tools[0]["function"]["arguments"])
+        # An incomplete edit must ask for its target, never pick a default slot.
+        # This can also ask a redundant question if the model lost an explicit target;
+        # such cases still fail the end-to-end evaluation.
+        if (
+            isinstance(command, dict)
+            and command.get("action") == "edit"
+            and not {"day", "meal"} <= command.keys()
+        ):
+            return {"action": "clarify", "reason": "missing_target"}, ["incomplete_edit"], None
         validate_command(command, catalog["ingredients"])
         if command.get("recipe_id") and command["recipe_id"] not in catalog["recipes"]:
             raise ValueError("unknown_recipe")
@@ -137,19 +146,57 @@ REASONS = {
 MEAL_NAMES = {"breakfast": "завтрак", "lunch": "обед", "dinner": "ужин"}
 
 
+def recipe_name(recipe):
+    name = recipe["name"]
+    variants = {
+        "fruit": "с добавлением банана",
+        "sugar": "с сахаром",
+        "chili": "с чили",
+        "garlic": "с чили и чесноком",
+        "lemon": "с лимоном",
+    }
+    if " / " in name:
+        base, suffix = name.rsplit(" / ", 1)
+        return base + " " + variants.get(suffix, suffix)
+    return name
+
+
+def interpreted_conditions(command, catalog):
+    parts = []
+    for field, label in (("exclude", "Исключить"), ("prefer", "Предпочтительно")):
+        if command.get(field):
+            parts.append(
+                label + ": " + ", ".join(catalog["ingredients"][i]["name"] for i in command[field])
+            )
+    if command.get("avoid_history"):
+        parts.append("Не повторять блюда из недавней истории")
+    if command.get("max_minutes"):
+        parts.append(f"Не больше {command['max_minutes']} минут на одно блюдо")
+    if command.get("taste"):
+        taste = {"sweet": "сладкий", "hot": "острый", "sour": "кислый", "neutral": "нейтральный"}
+        parts.append("Вкус: " + taste[command["taste"]])
+    return "\n".join(parts)
+
+
 def render_result(command, outcome, catalog):
     status = outcome.get("status")
     if status in ("clarify", "refuse"):
         return REASONS.get(outcome.get("reason"), "Уточните запрос.") + " Меню не изменено."
     if status == "infeasible":
         return (
-            "В текущем каталоге нет подходящего варианта при всех заданных условиях. "
-            "Ограничения не ослаблялись, меню не изменено. "
-            "Можно выбрать другое блюдо или явно пересмотреть условия."
+            interpreted_conditions(command, catalog)
+            + "\n"
+            + (
+                "В текущем каталоге нет подходящего варианта с такими условиями. Меню не изменено. "
+                "Можно выбрать другое блюдо или явно пересмотреть условия."
+            )
         )
     if status != "preview":
         return "Не удалось надёжно разобрать запрос. Уточните условия; меню не изменено."
     lines = ["Черновик готов. Меню ещё не сохранено."]
+    conditions = interpreted_conditions(command, catalog)
+    if conditions:
+        lines.append(conditions)
     days = range(1, 8) if command["action"] == "week" else [command["day"]]
     for day in days:
         slots = [s for s in outcome["plan"] if s["day"] == day]
@@ -158,7 +205,7 @@ def render_result(command, outcome, catalog):
         lines.append(
             f"День {day}: "
             + "; ".join(
-                f"{MEAL_NAMES[s['meal']]} — {catalog['recipes'][s['recipe_id']]['name']} "
+                f"{MEAL_NAMES[s['meal']]} — {recipe_name(catalog['recipes'][s['recipe_id']])} "
                 f"({s['servings']:g} порции)"
                 for s in slots
             )
@@ -183,7 +230,7 @@ def render_result(command, outcome, catalog):
 
 
 def run_agent(public, catalog, client):
-    """Two model decisions, at most two non-mutating prepares, no open-ended retry."""
+    """Prepare once; use feedback for one repair only if parsing/execution was invalid."""
     session = Session(public["state"], catalog)
     before = copy.deepcopy(session.state)
     context = request_context(public, catalog)
@@ -202,13 +249,13 @@ def run_agent(public, catalog, client):
             interpretation_tool(catalog),
         )
         calls.append(call)
-        command, evidence, error = decode(call, public["text"], catalog)
+        command, validation_notes, error = decode(call, catalog)
         outcome = session.prepare(command) if command else None
         trace.append(
             {
                 "stage": "interpret" if not stage else "review",
                 "command": command,
-                "evidence": evidence,
+                "validation_notes": validation_notes,
                 "error": error,
                 "executor": {
                     k: v
@@ -218,6 +265,8 @@ def run_agent(public, catalog, client):
             }
         )
         if call.get("error"):
+            break
+        if not error and outcome is not None and outcome["status"] != "invalid":
             break
     finished = not error and outcome is not None and outcome["status"] != "invalid"
     if not finished and not error:

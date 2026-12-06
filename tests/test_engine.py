@@ -253,7 +253,7 @@ class ReviewedAgentTests(unittest.TestCase):
             value["name"] = key
 
     @staticmethod
-    def message(command, evidence):
+    def message(command):
         return {
             "role": "assistant",
             "content": None,
@@ -272,46 +272,58 @@ class ReviewedAgentTests(unittest.TestCase):
     def test_infeasible_is_terminal_and_does_not_spend_budget_retrying(self):
         public = {"text": "Составь неделю без rice", "state": self.state}
         command = {"action": "week", "exclude": ["rice"]}
-        message = self.message(command, {"exclude": "без rice"})
+        message = self.message(command)
         client = FakeClient([message, message])
         result = run_agent(public, self.catalog, client)
-        self.assertEqual(client.n, 2)
+        self.assertEqual(client.n, 1)
         self.assertTrue(result["finished"])
         self.assertEqual(result["outcome"]["status"], "infeasible")
         self.assertIn("нет подходящего", result["text"])
 
-    def test_review_can_recover_dropped_exclusion(self):
-        first = self.message({"action": "week"}, {})
-        second = self.message({"action": "week", "exclude": ["rice"]}, {"exclude": "без rice"})
+    def test_feedback_can_repair_invalid_command(self):
+        first = self.message({"action": "week", "extra": "invalid"})
+        second = self.message({"action": "week", "exclude": ["rice"]})
         result = run_agent(
             {"text": "Неделя без rice", "state": self.state},
             self.catalog,
             FakeClient([first, second]),
         )
-        self.assertEqual(result["interpretations"][0]["executor"]["status"], "preview")
+        self.assertIsNotNone(result["interpretations"][0]["error"])
         self.assertEqual(result["outcome"]["status"], "infeasible")
         self.assertTrue(result["state_unchanged"])
 
     def test_unknown_command_argument_is_not_accepted(self):
-        message = self.message({"action": "edit", "day": 1, "meal": "breakfast", "target": 100}, {})
+        message = self.message({"action": "edit", "day": 1, "meal": "breakfast", "target": 100})
         call = FakeClient([message]).complete([])
-        command, _, error = decode(call, "Сделай слаще", self.catalog)
+        command, _, error = decode(call, self.catalog)
         self.assertIsNone(command)
         self.assertIn("unknown command field", error)
 
-    def test_review_can_request_missing_target(self):
-        first = self.message({"action": "edit", "day": 1, "meal": "breakfast"}, {})
-        second = self.message({"action": "clarify", "reason": "missing_target"}, {})
+    def test_valid_preview_is_not_rewritten_by_another_call(self):
+        first = self.message({"action": "week"})
+        second = self.message({"action": "refuse", "reason": "unsupported_scope"})
+        client = FakeClient([first, second])
         result = run_agent(
-            {"text": "Сделай это слаще", "state": self.state},
+            {"text": "Составь неделю", "state": self.state},
             self.catalog,
-            FakeClient([first, second]),
+            client,
         )
-        self.assertEqual(result["outcome"]["status"], "clarify")
-        self.assertIn("Уточните номер дня", result["text"])
+        self.assertEqual(result["outcome"]["status"], "preview")
+        self.assertEqual(client.n, 1)
+
+    def test_incomplete_edit_asks_instead_of_guessing_a_slot(self):
+        message = self.message({"action": "edit", "taste": "sweet"})
+        result = run_agent(
+            {"text": "Сделай слаще", "state": self.state},
+            self.catalog,
+            FakeClient([message, message]),
+        )
+        self.assertEqual(result["command"], {"action": "clarify", "reason": "missing_target"})
+        self.assertTrue(result["finished"])
+        self.assertTrue(result["state_unchanged"])
 
     def test_preview_text_uses_real_result_and_requires_confirmation(self):
-        message = self.message({"action": "week"}, {})
+        message = self.message({"action": "week"})
         result = run_agent(
             {"text": "Составь неделю", "state": self.state},
             self.catalog,
