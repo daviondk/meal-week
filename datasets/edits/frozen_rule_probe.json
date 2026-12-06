@@ -1,0 +1,48 @@
+{
+  "prepared_date": "2026-12-06",
+  "base_commit": "83171e00b8b18dcb01ab4f83897e5d61288536ff",
+  "scope": "Новые синтетические карточки и запросы, записанные с эталонами до первого запуска. Правило не меняется. Это авторская диагностическая проверка, а не независимая пользовательская выборка и не закрытый тест будущего агента.",
+  "recipes": {
+    "buckwheat_bowl": {
+      "name": "Гречка с грибами и луком",
+      "base_g": {"buckwheat":150,"mushrooms":60,"onion":20},
+      "variants": [
+        {"id":"mild_pepper","taste":"hot","strength":"mild","set_g":{"pepper":1}},
+        {"id":"remove_onion_pepper","taste":"hot","strength":"mild","set_g":{"onion":0,"pepper":1}},
+        {"id":"strong_pepper","taste":"hot","strength":"strong","set_g":{"pepper":3}}
+      ]
+    },
+    "curd_bowl": {
+      "name":"Творог с грушей",
+      "base_g":{"curd":150,"pear":40},
+      "variants":[
+        {"id":"more_pear","taste":"sweet","set_g":{"pear":80}},
+        {"id":"raisins","taste":"sweet","set_g":{"raisins":10}},
+        {"id":"sugar","taste":"sweet","set_g":{"sugar":3}}
+      ]
+    },
+    "tomato_sauce": {
+      "name":"Томатный соус с чесноком",
+      "base_g":{"tomato":150,"garlic":5},
+      "variants":[
+        {"id":"lemon","taste":"sour","set_g":{"lemon":8}},
+        {"id":"lemon_no_garlic","taste":"sour","set_g":{"lemon":8,"garlic":0}},
+        {"id":"pepper","taste":"hot","set_g":{"pepper":2}}
+      ]
+    }
+  },
+  "cases": [
+    {"id":"N01","family":"buckwheat_bowl","text":"Гречку слегка поострее, но лук убери.","form":{"recipe":"buckwheat_bowl","taste":"hot","strength":"mild","exclude":["onion"]},"gold":["remove_onion_pepper"]},
+    {"id":"N02","family":"buckwheat_bowl","text":"Гречку сильно острую и без лука.","form":{"recipe":"buckwheat_bowl","taste":"hot","strength":"strong","exclude":["onion"]},"gold":["unavailable"]},
+    {"id":"N03","family":"buckwheat_bowl","text":"Гречку слегка поострее, предпочитаю сохранить лук.","form":{"recipe":"buckwheat_bowl","taste":"hot","strength":"mild","prefer_existing":true},"gold":["mild_pepper"]},
+    {"id":"N04","family":"buckwheat_bowl","text":"Хочу изменить вкус гречки.","form":{"recipe":"buckwheat_bowl"},"gold":["clarify"]},
+    {"id":"N05","family":"curd_bowl","text":"Творог сделай слаще; лучше за счёт груши.","form":{"recipe":"curd_bowl","taste":"sweet","prefer":["pear"]},"gold":["more_pear"]},
+    {"id":"N06","family":"curd_bowl","text":"Творог слаще, без сахара и изюма.","form":{"recipe":"curd_bowl","taste":"sweet","exclude":["sugar","raisins"]},"gold":["more_pear"]},
+    {"id":"N07","family":"curd_bowl","text":"Творог слаще, желательно без новых ингредиентов.","form":{"recipe":"curd_bowl","taste":"sweet","prefer_existing":true},"gold":["more_pear"]},
+    {"id":"N08","family":"curd_bowl","text":"Творог слаще, грушу исключи.","form":{"recipe":"curd_bowl","taste":"sweet","exclude":["pear"]},"gold":["unavailable"]},
+    {"id":"N09","family":"tomato_sauce","text":"Соус покислее, чеснок убери.","form":{"recipe":"tomato_sauce","taste":"sour","exclude":["garlic"]},"gold":["lemon_no_garlic"]},
+    {"id":"N10","family":"tomato_sauce","text":"Соус покислее, остальные ингредиенты постарайся сохранить.","form":{"recipe":"tomato_sauce","taste":"sour","prefer_existing":true},"gold":["lemon"]},
+    {"id":"N11","family":"tomato_sauce","text":"Хочу сладкий томатный соус.","form":{"recipe":"tomato_sauce","taste":"sweet"},"gold":["unavailable"]},
+    {"id":"N12","family":"tomato_sauce","text":"Сделай покислее.","form":{"taste":"sour"},"gold":["clarify"]}
+  ]
+}

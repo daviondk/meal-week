@@ -1,0 +1,7 @@
+{
+  "prepared_date": "2026-12-06",
+  "base_commit": "83171e00b8b18dcb01ab4f83897e5d61288536ff",
+  "rule_source_sha256": "c32b62e55509a05e46bc19882c530fd287e0e84c0aec082abad447512280465f",
+  "cases_sha256": "133aa9fcccf873ea9318d5b643b02b8196efda3c2f21a5c21f9e2136f4a4b927",
+  "protocol": "Inputs and gold labels saved before first probe execution. No fitting on these outcomes. Source hash normalizes line endings; cases hash uses sorted JSON keys."
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-06",
+  "selection": "25 ингредиентов для каш, молочных завтраков, салатов и основных блюд. Целевая корзина для проверки покрытия; это не выборка покупок пользователей.",
+  "status_definition": "compatible — название, состояние и заявленная жирность подходят; approximate — найден близкий, но не взаимозаменяемый продукт; not_found — подходящий кандидат не найден в проверенном выпуске. Совпадение описания не доказывает одинаковый химический состав.",
+  "items": [
+    {"id":"buckwheat","target":"Гречневая крупа, сухая","ion":59,"ion_status":"compatible","fdc":2708362,"fdc_status":"approximate","note":"В FNDDS Buckwheat groats имеет 118 ккал/100 г; состав исходных компонентов относится к приготовленной каше. Сухую крупу им не заменяем."},
+    {"id":"curd","target":"Творог 5%","ion":972,"ion_status":"compatible","fdc":2705749,"fdc_status":"approximate","note":"Farmer's cottage cheese содержит 9,73 г жира/100 г; это не творог 5%."},
+    {"id":"kefir","target":"Кефир 2,5%","ion":916,"ion_status":"compatible","fdc":2705394,"fdc_status":"approximate","note":"Обобщённый Kefir содержит 0,96 г жира и 7,48 г углеводов; жирность не совпадает."},
+    {"id":"sour_cream","target":"Сметана 20%","ion":941,"ion_status":"compatible","fdc":2705614,"fdc_status":"approximate","note":"Sour cream, regular содержит 17,99 г жира; конкретная сметана 20% не подтверждена."},
+    {"id":"ryazhenka","target":"Ряженка 4%","ion":2125,"ion_status":"compatible","fdc":null,"fdc_status":"not_found","note":"Поиск ryazhenka, fermented baked milk и baked milk в названиях FNDDS не дал соответствия; кефир не принимается как замена."},
+    {"id":"oatmeal","target":"Овсяная каша на воде без сахара и жира","ion":2292,"ion_status":"compatible","fdc":2708381,"fdc_status":"compatible","note":"Сопоставимы по описанию, но калорийность строки ФИЦ не согласуется с БЖУ; в сравнение пригодных значений не входит."},
+    {"id":"rice","target":"Белый рис, варёный без добавленного жира","ion":386,"ion_status":"compatible","fdc":2708408,"fdc_status":"compatible","note":"Строка ФИЦ найдена, но не проходит грубую проверку согласованности энергии и БЖУ."},
+    {"id":"banana","target":"Банан, съедобная часть, сырой","ion":1266,"ion_status":"compatible","fdc":2709224,"fdc_status":"compatible","note":"Сорт и спелость не фиксированы; сравниваются справочные обобщения."},
+    {"id":"sugar","target":"Сахар-песок белый","ion":1150,"ion_status":"compatible","fdc":2710258,"fdc_status":"compatible","note":"Обобщённые записи сахара-песка."},
+    {"id":"yogurt","target":"Йогурт натуральный без добавок, 3,2%","ion":918,"ion_status":"approximate","fdc":2705418,"fdc_status":"approximate","note":"В названии ФИЦ не уточнено отсутствие добавок; в FNDDS plain yogurt имеет 4,48 г жира."},
+    {"id":"strawberry","target":"Клубника свежая","ion":1274,"ion_status":"compatible","fdc":2709283,"fdc_status":"compatible","note":"Садовая земляника, сырая съедобная часть."},
+    {"id":"tomato","target":"Помидор сырой","ion":1192,"ion_status":"compatible","fdc":2709719,"fdc_status":"compatible","note":"Свежие помидоры без добавок."},
+    {"id":"cucumber","target":"Огурец сырой","ion":1188,"ion_status":"compatible","fdc":2709784,"fdc_status":"compatible","note":"Свежие огурцы; сорт и способ выращивания могут различаться."},
+    {"id":"sunflower_oil","target":"Подсолнечное масло","ion":1445,"ion_status":"compatible","fdc":2710192,"fdc_status":"compatible","note":"Другие растительные масла не подставлялись."},
+    {"id":"chili","target":"Острый стручковый перец, сырой","ion":2309,"ion_status":"compatible","fdc":2709798,"fdc_status":"compatible","note":"Обобщённая категория острого перца; конкретный сорт и острота не установлены."},
+    {"id":"garlic","target":"Чеснок, сырая луковица","ion":1198,"ion_status":"compatible","fdc":2709786,"fdc_status":"compatible","note":"Сильное расхождение калорийности и углеводов требует проверки первичного источника; совпадения названия недостаточно."},
+    {"id":"lemon","target":"Лимон сырой, съедобная часть","ion":1277,"ion_status":"compatible","fdc":2709168,"fdc_status":"compatible","note":"Лимонный сок — отдельный продукт и в эту пару не входит."},
+    {"id":"potato","target":"Картофель сырой","ion":46,"ion_status":"compatible","fdc":null,"fdc_status":"not_found","note":"В проверенном FNDDS найдены приготовленные варианты, сырой картофель не найден. Они не заменяют сырой вес ингредиента."},
+    {"id":"carrot","target":"Морковь сырая","ion":1187,"ion_status":"compatible","fdc":2709660,"fdc_status":"compatible","note":"Свежая морковь без соуса и добавок."},
+    {"id":"cabbage","target":"Капуста белокочанная сырая","ion":1184,"ion_status":"compatible","fdc":2709773,"fdc_status":"compatible","note":"Белокочанная/green cabbage, не краснокочанная и не китайская."},
+    {"id":"apple","target":"Яблоко сырое","ion":1291,"ion_status":"compatible","fdc":2709215,"fdc_status":"compatible","note":"Сорт не фиксирован; значения не являются измерением одного и того же яблока."},
+    {"id":"egg","target":"Яйцо куриное целое сырое","ion":2287,"ion_status":"compatible","fdc":2707152,"fdc_status":"compatible","note":"Съедобная часть без скорлупы, не жареное яйцо."},
+    {"id":"chicken","target":"Куриная грудка без кожи, сырая","ion":4122,"ion_status":"approximate","fdc":null,"fdc_status":"not_found","note":"ФИЦ: курица без кожи, но отруб не указан. FNDDS: breast ... from raw описывает готовую курицу, а не сырое филе."},
+    {"id":"milk","target":"Коровье молоко 3,2%","ion":929,"ion_status":"compatible","fdc":2705385,"fdc_status":"compatible","note":"Whole milk в этом выпуске содержит 3,2 г жира/100 г."},
+    {"id":"butter","target":"Сливочное масло 82,5%","ion":1418,"ion_status":"compatible","fdc":2710155,"fdc_status":"approximate","note":"Butter, stick содержит 82,2 г жира; точная жирность 82,5% и отсутствие соли не подтверждены."}
+  ]
+}
