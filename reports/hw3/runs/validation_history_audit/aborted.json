@@ -1,0 +1,5 @@
+{
+  "status": "aborted_before_test",
+  "reason": "Code audit found exact-ID history exclusion allowed variants of a recent recipe. Fixed at recipe-family level; rerun both validation configurations. This partial run is not used for selection.",
+  "completed_records": 21
+}

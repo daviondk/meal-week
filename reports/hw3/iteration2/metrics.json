@@ -1,0 +1,158 @@
+{
+  "run": "iteration2_final",
+  "dataset": "iteration2",
+  "purpose": "frozen_new_comparison",
+  "replayed": 90,
+  "methods": {
+    "agent": {
+      "n": 30,
+      "passed": 15,
+      "fields_ok": 18,
+      "effect_ok": 17,
+      "primary_n": 30,
+      "primary_passed": 15,
+      "primary_wilson_95": [
+        0.33154125640533766,
+        0.6684587435946623
+      ],
+      "violating_previews": 1,
+      "errors": {
+        "call_budget_exhausted": 5,
+        "transport_error": 1
+      },
+      "median_seconds": 24.74145,
+      "p95_seconds": 39.2836,
+      "mean_calls": 2.7,
+      "api_seconds_median": 4.15890330000002,
+      "usage": {
+        "prompt_tokens": 692804,
+        "completion_tokens": 10210,
+        "total_tokens": 703014,
+        "cost": 0
+      },
+      "categories": {
+        "week": {
+          "n": 10,
+          "passed": 8
+        },
+        "edit": {
+          "n": 10,
+          "passed": 4
+        },
+        "response": {
+          "n": 10,
+          "passed": 3
+        }
+      }
+    },
+    "agent_v2": {
+      "n": 30,
+      "passed": 23,
+      "fields_ok": 23,
+      "effect_ok": 27,
+      "primary_n": 30,
+      "primary_passed": 23,
+      "primary_wilson_95": [
+        0.5907167384187784,
+        0.8820761185551049
+      ],
+      "violating_previews": 0,
+      "errors": {
+        "transport_error": 1
+      },
+      "median_seconds": 9.216249999999999,
+      "p95_seconds": 15.8118,
+      "mean_calls": 1.1,
+      "api_seconds_median": 0.9507470999999441,
+      "usage": {
+        "prompt_tokens": 101719,
+        "completion_tokens": 1559,
+        "total_tokens": 103278,
+        "cost": 0
+      },
+      "categories": {
+        "week": {
+          "n": 10,
+          "passed": 8
+        },
+        "edit": {
+          "n": 10,
+          "passed": 9
+        },
+        "response": {
+          "n": 10,
+          "passed": 6
+        }
+      }
+    },
+    "baseline": {
+      "n": 30,
+      "passed": 21,
+      "fields_ok": 21,
+      "effect_ok": 24,
+      "primary_n": 30,
+      "primary_passed": 21,
+      "primary_wilson_95": [
+        0.5212421254128504,
+        0.8333525173175619
+      ],
+      "violating_previews": 0,
+      "errors": {
+        "transport_error": 1
+      },
+      "median_seconds": 8.7249,
+      "p95_seconds": 13.2838,
+      "mean_calls": 1,
+      "api_seconds_median": 0.8562718000000586,
+      "usage": {
+        "prompt_tokens": 227244,
+        "completion_tokens": 1440,
+        "total_tokens": 228684,
+        "cost": 0
+      },
+      "categories": {
+        "week": {
+          "n": 10,
+          "passed": 10
+        },
+        "edit": {
+          "n": 10,
+          "passed": 8
+        },
+        "response": {
+          "n": 10,
+          "passed": 3
+        }
+      }
+    }
+  },
+  "source_predictions_sha256": "4056ef91cab305089a0a6b15bcc2ed3f59f23699639f09a6674d90c1ab15e970",
+  "review_ablation": {
+    "n": 30,
+    "first_stage_strict_passed": 23,
+    "final_strict_passed": 23,
+    "repaired": [],
+    "harmed": [],
+    "method": "Replay actual first-stage commands through unchanged executor; no extra LLM calls"
+  },
+  "paired": {
+    "agent": {
+      "n": 30,
+      "both_pass": 12,
+      "new_only": 11,
+      "control_only": 3,
+      "both_fail": 4,
+      "difference_new_minus_control": 0.26666666666666666,
+      "mcnemar_exact_two_sided_p": 0.057373046875
+    },
+    "baseline": {
+      "n": 30,
+      "both_pass": 18,
+      "new_only": 5,
+      "control_only": 3,
+      "both_fail": 4,
+      "difference_new_minus_control": 0.06666666666666667,
+      "mcnemar_exact_two_sided_p": 0.7265625
+    }
+  }
+}

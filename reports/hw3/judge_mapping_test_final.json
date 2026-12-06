@@ -1,0 +1,92 @@
+[
+  {
+    "case_id": "W03-0",
+    "method": "agent",
+    "packet_id": "5d2ab720301aaa71"
+  },
+  {
+    "case_id": "W03-0",
+    "method": "baseline",
+    "packet_id": "5d2ab720301aaa71"
+  },
+  {
+    "case_id": "W03-1",
+    "method": "baseline",
+    "packet_id": "51d18f8f2520ed4e"
+  },
+  {
+    "case_id": "W03-1",
+    "method": "agent",
+    "packet_id": "51d18f8f2520ed4e"
+  },
+  {
+    "case_id": "W03-2",
+    "method": "baseline",
+    "packet_id": "ac2bf2588654a1b7"
+  },
+  {
+    "case_id": "W03-2",
+    "method": "agent",
+    "packet_id": "ac2bf2588654a1b7"
+  },
+  {
+    "case_id": "W06-0",
+    "method": "baseline",
+    "packet_id": "b45128e69b865376"
+  },
+  {
+    "case_id": "W06-0",
+    "method": "agent",
+    "packet_id": "b45128e69b865376"
+  },
+  {
+    "case_id": "W06-1",
+    "method": "baseline",
+    "packet_id": "83244235aa76ad63"
+  },
+  {
+    "case_id": "W06-1",
+    "method": "agent",
+    "packet_id": "83244235aa76ad63"
+  },
+  {
+    "case_id": "W06-2",
+    "method": "agent",
+    "packet_id": "609b0c970f0beae0"
+  },
+  {
+    "case_id": "W06-2",
+    "method": "baseline",
+    "packet_id": "609b0c970f0beae0"
+  },
+  {
+    "case_id": "W09-0",
+    "method": "agent",
+    "packet_id": "9e15dbb7f693085f"
+  },
+  {
+    "case_id": "W09-0",
+    "method": "baseline",
+    "packet_id": null
+  },
+  {
+    "case_id": "W09-1",
+    "method": "baseline",
+    "packet_id": "7d43041d9afecbda"
+  },
+  {
+    "case_id": "W09-1",
+    "method": "agent",
+    "packet_id": "7d43041d9afecbda"
+  },
+  {
+    "case_id": "W09-2",
+    "method": "baseline",
+    "packet_id": null
+  },
+  {
+    "case_id": "W09-2",
+    "method": "agent",
+    "packet_id": "9e23f23603907f81"
+  }
+]

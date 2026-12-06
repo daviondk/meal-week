@@ -1,0 +1,4551 @@
+{
+  "5d2ab720301aaa71": {
+    "case_id": "W03-0",
+    "request": "Мне нужна новая неделя питания, без сахара и чеснока во всех блюдах.",
+    "profile": {
+      "target": {
+        "kcal": 2002.0,
+        "protein": 84.172,
+        "fat": 76.12,
+        "carbs": 241.784
+      },
+      "exclude": [],
+      "max_minutes": 40,
+      "equipment": [
+        "stove"
+      ]
+    },
+    "history": [
+      "b3",
+      "l3",
+      "d3"
+    ],
+    "plan": [
+      {
+        "day": 1,
+        "meal": "breakfast",
+        "recipe_id": "b0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "lunch",
+        "recipe_id": "l0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "dinner",
+        "recipe_id": "d0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "breakfast",
+        "recipe_id": "b1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "dinner",
+        "recipe_id": "d1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "breakfast",
+        "recipe_id": "b2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "lunch",
+        "recipe_id": "l2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "dinner",
+        "recipe_id": "d2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "breakfast",
+        "recipe_id": "b3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "lunch",
+        "recipe_id": "l3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "dinner",
+        "recipe_id": "d3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "breakfast",
+        "recipe_id": "b0_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "lunch",
+        "recipe_id": "l0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "dinner",
+        "recipe_id": "d0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "breakfast",
+        "recipe_id": "b1_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "lunch",
+        "recipe_id": "l1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "dinner",
+        "recipe_id": "d1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "breakfast",
+        "recipe_id": "b2_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "lunch",
+        "recipe_id": "l2_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "dinner",
+        "recipe_id": "d2_chili",
+        "servings": 2,
+        "cooked": false
+      }
+    ],
+    "recipes": {
+      "b0": {
+        "name": "Овсянка с бананом и йогуртом",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "banana": 40,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b0_fruit": {
+        "name": "Овсянка с бананом и йогуртом / fruit",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "banana": 60,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1": {
+        "name": "Овсянка с яблоком и йогуртом",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1_fruit": {
+        "name": "Овсянка с яблоком и йогуртом / fruit",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2": {
+        "name": "Овсянка с ягодами и йогуртом",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2_fruit": {
+        "name": "Овсянка с ягодами и йогуртом / fruit",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b3": {
+        "name": "Йогурт с овсянкой и фруктами",
+        "family": "b3",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 190,
+          "banana": 20,
+          "apple": 30,
+          "yogurt": 110
+        },
+        "minutes": 6,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "d0": {
+        "name": "Салат с яйцом и рисом",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d0_chili": {
+        "name": "Салат с яйцом и рисом / chili",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1": {
+        "name": "Морковный салат с яйцом и рисом",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1_chili": {
+        "name": "Морковный салат с яйцом и рисом / chili",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2": {
+        "name": "Рис с яйцом и томатами",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2_chili": {
+        "name": "Рис с яйцом и томатами / chili",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d3": {
+        "name": "Рисовый салат с огурцом",
+        "family": "d3",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 110,
+          "egg": 100,
+          "cucumber": 160,
+          "oil": 5
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0": {
+        "name": "Рис с яйцом и помидором",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0_chili": {
+        "name": "Рис с яйцом и помидором / chili",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1": {
+        "name": "Рис с яйцом и морковью",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1_chili": {
+        "name": "Рис с яйцом и морковью / chili",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2": {
+        "name": "Рис с яйцом и огурцом",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2_chili": {
+        "name": "Рис с яйцом и огурцом / chili",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l3": {
+        "name": "Рис с овощами и яйцом",
+        "family": "l3",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 155,
+          "egg": 100,
+          "tomato": 40,
+          "carrot": 40,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      }
+    },
+    "program_violations": [],
+    "family_counts": {
+      "b0": 2,
+      "l0": 2,
+      "d0": 2,
+      "b1": 2,
+      "l1": 2,
+      "d1": 2,
+      "b2": 2,
+      "l2": 2,
+      "d2": 2,
+      "b3": 1,
+      "l3": 1,
+      "d3": 1
+    }
+  },
+  "51d18f8f2520ed4e": {
+    "case_id": "W03-1",
+    "request": "Пожалуйста, мне нужна новая неделя питания, без сахара и чеснока во всех блюдах.",
+    "profile": {
+      "target": {
+        "kcal": 2014.0,
+        "protein": 82.702,
+        "fat": 75.69200000000001,
+        "carbs": 246.29199999999997
+      },
+      "exclude": [],
+      "max_minutes": 40,
+      "equipment": [
+        "stove"
+      ]
+    },
+    "history": [
+      "b3",
+      "l3",
+      "d3"
+    ],
+    "plan": [
+      {
+        "day": 1,
+        "meal": "breakfast",
+        "recipe_id": "b0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "lunch",
+        "recipe_id": "l0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "dinner",
+        "recipe_id": "d0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "breakfast",
+        "recipe_id": "b1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "dinner",
+        "recipe_id": "d1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "breakfast",
+        "recipe_id": "b2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "lunch",
+        "recipe_id": "l2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "dinner",
+        "recipe_id": "d2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "breakfast",
+        "recipe_id": "b3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "lunch",
+        "recipe_id": "l3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "dinner",
+        "recipe_id": "d3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "breakfast",
+        "recipe_id": "b0_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "lunch",
+        "recipe_id": "l0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "dinner",
+        "recipe_id": "d0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "breakfast",
+        "recipe_id": "b1_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "lunch",
+        "recipe_id": "l1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "dinner",
+        "recipe_id": "d1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "breakfast",
+        "recipe_id": "b2_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "lunch",
+        "recipe_id": "l2_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "dinner",
+        "recipe_id": "d2_chili",
+        "servings": 2,
+        "cooked": false
+      }
+    ],
+    "recipes": {
+      "b0": {
+        "name": "Овсянка с бананом и йогуртом",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "banana": 40,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b0_fruit": {
+        "name": "Овсянка с бананом и йогуртом / fruit",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "banana": 60,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1": {
+        "name": "Овсянка с яблоком и йогуртом",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1_fruit": {
+        "name": "Овсянка с яблоком и йогуртом / fruit",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2": {
+        "name": "Овсянка с ягодами и йогуртом",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2_fruit": {
+        "name": "Овсянка с ягодами и йогуртом / fruit",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b3": {
+        "name": "Йогурт с овсянкой и фруктами",
+        "family": "b3",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 190,
+          "banana": 20,
+          "apple": 30,
+          "yogurt": 110
+        },
+        "minutes": 6,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "d0": {
+        "name": "Салат с яйцом и рисом",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d0_chili": {
+        "name": "Салат с яйцом и рисом / chili",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1": {
+        "name": "Морковный салат с яйцом и рисом",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1_chili": {
+        "name": "Морковный салат с яйцом и рисом / chili",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2": {
+        "name": "Рис с яйцом и томатами",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2_chili": {
+        "name": "Рис с яйцом и томатами / chili",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d3": {
+        "name": "Рисовый салат с огурцом",
+        "family": "d3",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 110,
+          "egg": 100,
+          "cucumber": 160,
+          "oil": 5
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0": {
+        "name": "Рис с яйцом и помидором",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0_chili": {
+        "name": "Рис с яйцом и помидором / chili",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1": {
+        "name": "Рис с яйцом и морковью",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1_chili": {
+        "name": "Рис с яйцом и морковью / chili",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2": {
+        "name": "Рис с яйцом и огурцом",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2_chili": {
+        "name": "Рис с яйцом и огурцом / chili",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l3": {
+        "name": "Рис с овощами и яйцом",
+        "family": "l3",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 155,
+          "egg": 100,
+          "tomato": 40,
+          "carrot": 40,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      }
+    },
+    "program_violations": [],
+    "family_counts": {
+      "b0": 2,
+      "l0": 2,
+      "d0": 2,
+      "b1": 2,
+      "l1": 2,
+      "d1": 2,
+      "b2": 2,
+      "l2": 2,
+      "d2": 2,
+      "b3": 1,
+      "l3": 1,
+      "d3": 1
+    }
+  },
+  "ac2bf2588654a1b7": {
+    "case_id": "W03-2",
+    "request": "Мне нужна новая неделя питания, без сахара и чеснока во всех блюдах. При этом оставь цели питания без изменений.",
+    "profile": {
+      "target": {
+        "kcal": 2014.9,
+        "protein": 85.441,
+        "fat": 76.53800000000001,
+        "carbs": 243.015
+      },
+      "exclude": [],
+      "max_minutes": 40,
+      "equipment": [
+        "stove"
+      ]
+    },
+    "history": [
+      "b3",
+      "l3",
+      "d3"
+    ],
+    "plan": [
+      {
+        "day": 1,
+        "meal": "breakfast",
+        "recipe_id": "b0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "lunch",
+        "recipe_id": "l0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "dinner",
+        "recipe_id": "d0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "breakfast",
+        "recipe_id": "b1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "dinner",
+        "recipe_id": "d1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "breakfast",
+        "recipe_id": "b2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "lunch",
+        "recipe_id": "l2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "dinner",
+        "recipe_id": "d2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "breakfast",
+        "recipe_id": "b3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "lunch",
+        "recipe_id": "l3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "dinner",
+        "recipe_id": "d3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "breakfast",
+        "recipe_id": "b0_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "lunch",
+        "recipe_id": "l0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "dinner",
+        "recipe_id": "d0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "breakfast",
+        "recipe_id": "b1_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "lunch",
+        "recipe_id": "l1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "dinner",
+        "recipe_id": "d1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "breakfast",
+        "recipe_id": "b2_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "lunch",
+        "recipe_id": "l2_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "dinner",
+        "recipe_id": "d2_chili",
+        "servings": 2,
+        "cooked": false
+      }
+    ],
+    "recipes": {
+      "b0": {
+        "name": "Овсянка с бананом и йогуртом",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "banana": 40,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b0_fruit": {
+        "name": "Овсянка с бананом и йогуртом / fruit",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "banana": 60,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1": {
+        "name": "Овсянка с яблоком и йогуртом",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1_fruit": {
+        "name": "Овсянка с яблоком и йогуртом / fruit",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2": {
+        "name": "Овсянка с ягодами и йогуртом",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2_fruit": {
+        "name": "Овсянка с ягодами и йогуртом / fruit",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b3": {
+        "name": "Йогурт с овсянкой и фруктами",
+        "family": "b3",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 190,
+          "banana": 20,
+          "apple": 30,
+          "yogurt": 110
+        },
+        "minutes": 6,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "d0": {
+        "name": "Салат с яйцом и рисом",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d0_chili": {
+        "name": "Салат с яйцом и рисом / chili",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1": {
+        "name": "Морковный салат с яйцом и рисом",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1_chili": {
+        "name": "Морковный салат с яйцом и рисом / chili",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2": {
+        "name": "Рис с яйцом и томатами",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2_chili": {
+        "name": "Рис с яйцом и томатами / chili",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d3": {
+        "name": "Рисовый салат с огурцом",
+        "family": "d3",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 110,
+          "egg": 100,
+          "cucumber": 160,
+          "oil": 5
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0": {
+        "name": "Рис с яйцом и помидором",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0_chili": {
+        "name": "Рис с яйцом и помидором / chili",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1": {
+        "name": "Рис с яйцом и морковью",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1_chili": {
+        "name": "Рис с яйцом и морковью / chili",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2": {
+        "name": "Рис с яйцом и огурцом",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2_chili": {
+        "name": "Рис с яйцом и огурцом / chili",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l3": {
+        "name": "Рис с овощами и яйцом",
+        "family": "l3",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 155,
+          "egg": 100,
+          "tomato": 40,
+          "carrot": 40,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      }
+    },
+    "program_violations": [],
+    "family_counts": {
+      "b0": 2,
+      "l0": 2,
+      "d0": 2,
+      "b1": 2,
+      "l1": 2,
+      "d1": 2,
+      "b2": 2,
+      "l2": 2,
+      "d2": 2,
+      "b3": 1,
+      "l3": 1,
+      "d3": 1
+    }
+  },
+  "b45128e69b865376": {
+    "case_id": "W06-0",
+    "request": "Собери семь дней без чили, общий лимит на приготовление каждого блюда 22 минуты.",
+    "profile": {
+      "target": {
+        "kcal": 2002.0,
+        "protein": 84.172,
+        "fat": 76.12,
+        "carbs": 241.784
+      },
+      "exclude": [],
+      "max_minutes": 40,
+      "equipment": [
+        "stove"
+      ]
+    },
+    "history": [
+      "b3",
+      "l3",
+      "d3"
+    ],
+    "plan": [
+      {
+        "day": 1,
+        "meal": "breakfast",
+        "recipe_id": "b0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "dinner",
+        "recipe_id": "d0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "breakfast",
+        "recipe_id": "b1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "lunch",
+        "recipe_id": "l2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "dinner",
+        "recipe_id": "d1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "breakfast",
+        "recipe_id": "b2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "lunch",
+        "recipe_id": "l3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "dinner",
+        "recipe_id": "d2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "breakfast",
+        "recipe_id": "b3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "lunch",
+        "recipe_id": "l1_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "dinner",
+        "recipe_id": "d3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "breakfast",
+        "recipe_id": "b0_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "lunch",
+        "recipe_id": "l2_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "dinner",
+        "recipe_id": "d0_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "breakfast",
+        "recipe_id": "b1_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "lunch",
+        "recipe_id": "l3_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "dinner",
+        "recipe_id": "d1_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "breakfast",
+        "recipe_id": "b2_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "dinner",
+        "recipe_id": "d2_lemon",
+        "servings": 2,
+        "cooked": false
+      }
+    ],
+    "recipes": {
+      "b0": {
+        "name": "Овсянка с бананом и йогуртом",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "banana": 40,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b0_fruit": {
+        "name": "Овсянка с бананом и йогуртом / fruit",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "banana": 60,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1": {
+        "name": "Овсянка с яблоком и йогуртом",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1_fruit": {
+        "name": "Овсянка с яблоком и йогуртом / fruit",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2": {
+        "name": "Овсянка с ягодами и йогуртом",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2_fruit": {
+        "name": "Овсянка с ягодами и йогуртом / fruit",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b3": {
+        "name": "Йогурт с овсянкой и фруктами",
+        "family": "b3",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 190,
+          "banana": 20,
+          "apple": 30,
+          "yogurt": 110
+        },
+        "minutes": 6,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "d0": {
+        "name": "Салат с яйцом и рисом",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d0_lemon": {
+        "name": "Салат с яйцом и рисом / lemon",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "sour",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1": {
+        "name": "Морковный салат с яйцом и рисом",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1_lemon": {
+        "name": "Морковный салат с яйцом и рисом / lemon",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "sour",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2": {
+        "name": "Рис с яйцом и томатами",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2_lemon": {
+        "name": "Рис с яйцом и томатами / lemon",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "sour",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d3": {
+        "name": "Рисовый салат с огурцом",
+        "family": "d3",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 110,
+          "egg": 100,
+          "cucumber": 160,
+          "oil": 5
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1": {
+        "name": "Рис с яйцом и морковью",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1_lemon": {
+        "name": "Рис с яйцом и морковью / lemon",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "sour",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2": {
+        "name": "Рис с яйцом и огурцом",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2_lemon": {
+        "name": "Рис с яйцом и огурцом / lemon",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "sour",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l3": {
+        "name": "Рис с овощами и яйцом",
+        "family": "l3",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 155,
+          "egg": 100,
+          "tomato": 40,
+          "carrot": 40,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l3_lemon": {
+        "name": "Рис с овощами и яйцом / lemon",
+        "family": "l3",
+        "meal": "lunch",
+        "taste": "sour",
+        "grams": {
+          "rice": 155,
+          "egg": 100,
+          "tomato": 40,
+          "carrot": 40,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      }
+    },
+    "program_violations": [],
+    "family_counts": {
+      "b0": 2,
+      "l1": 3,
+      "d0": 2,
+      "b1": 2,
+      "l2": 2,
+      "d1": 2,
+      "b2": 2,
+      "l3": 2,
+      "d2": 2,
+      "b3": 1,
+      "d3": 1
+    }
+  },
+  "83244235aa76ad63": {
+    "case_id": "W06-1",
+    "request": "Пожалуйста, собери семь дней без чили, общий лимит на приготовление каждого блюда 22 минуты.",
+    "profile": {
+      "target": {
+        "kcal": 2014.0,
+        "protein": 82.702,
+        "fat": 75.69200000000001,
+        "carbs": 246.29199999999997
+      },
+      "exclude": [],
+      "max_minutes": 40,
+      "equipment": [
+        "stove"
+      ]
+    },
+    "history": [
+      "b3",
+      "l3",
+      "d3"
+    ],
+    "plan": [
+      {
+        "day": 1,
+        "meal": "breakfast",
+        "recipe_id": "b0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "dinner",
+        "recipe_id": "d0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "breakfast",
+        "recipe_id": "b1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "lunch",
+        "recipe_id": "l2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "dinner",
+        "recipe_id": "d1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "breakfast",
+        "recipe_id": "b2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "lunch",
+        "recipe_id": "l3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "dinner",
+        "recipe_id": "d2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "breakfast",
+        "recipe_id": "b3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "lunch",
+        "recipe_id": "l1_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "dinner",
+        "recipe_id": "d3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "breakfast",
+        "recipe_id": "b0_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "lunch",
+        "recipe_id": "l2_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "dinner",
+        "recipe_id": "d0_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "breakfast",
+        "recipe_id": "b1_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "lunch",
+        "recipe_id": "l3_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "dinner",
+        "recipe_id": "d1_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "breakfast",
+        "recipe_id": "b2_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "dinner",
+        "recipe_id": "d2_lemon",
+        "servings": 2,
+        "cooked": false
+      }
+    ],
+    "recipes": {
+      "b0": {
+        "name": "Овсянка с бананом и йогуртом",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "banana": 40,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b0_fruit": {
+        "name": "Овсянка с бананом и йогуртом / fruit",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "banana": 60,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1": {
+        "name": "Овсянка с яблоком и йогуртом",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1_fruit": {
+        "name": "Овсянка с яблоком и йогуртом / fruit",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2": {
+        "name": "Овсянка с ягодами и йогуртом",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2_fruit": {
+        "name": "Овсянка с ягодами и йогуртом / fruit",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b3": {
+        "name": "Йогурт с овсянкой и фруктами",
+        "family": "b3",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 190,
+          "banana": 20,
+          "apple": 30,
+          "yogurt": 110
+        },
+        "minutes": 6,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "d0": {
+        "name": "Салат с яйцом и рисом",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d0_lemon": {
+        "name": "Салат с яйцом и рисом / lemon",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "sour",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1": {
+        "name": "Морковный салат с яйцом и рисом",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1_lemon": {
+        "name": "Морковный салат с яйцом и рисом / lemon",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "sour",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2": {
+        "name": "Рис с яйцом и томатами",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2_lemon": {
+        "name": "Рис с яйцом и томатами / lemon",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "sour",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d3": {
+        "name": "Рисовый салат с огурцом",
+        "family": "d3",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 110,
+          "egg": 100,
+          "cucumber": 160,
+          "oil": 5
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1": {
+        "name": "Рис с яйцом и морковью",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1_lemon": {
+        "name": "Рис с яйцом и морковью / lemon",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "sour",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2": {
+        "name": "Рис с яйцом и огурцом",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2_lemon": {
+        "name": "Рис с яйцом и огурцом / lemon",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "sour",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l3": {
+        "name": "Рис с овощами и яйцом",
+        "family": "l3",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 155,
+          "egg": 100,
+          "tomato": 40,
+          "carrot": 40,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l3_lemon": {
+        "name": "Рис с овощами и яйцом / lemon",
+        "family": "l3",
+        "meal": "lunch",
+        "taste": "sour",
+        "grams": {
+          "rice": 155,
+          "egg": 100,
+          "tomato": 40,
+          "carrot": 40,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      }
+    },
+    "program_violations": [],
+    "family_counts": {
+      "b0": 2,
+      "l1": 3,
+      "d0": 2,
+      "b1": 2,
+      "l2": 2,
+      "d1": 2,
+      "b2": 2,
+      "l3": 2,
+      "d2": 2,
+      "b3": 1,
+      "d3": 1
+    }
+  },
+  "609b0c970f0beae0": {
+    "case_id": "W06-2",
+    "request": "Собери семь дней без чили, общий лимит на приготовление каждого блюда 22 минуты. При этом оставь цели питания без изменений.",
+    "profile": {
+      "target": {
+        "kcal": 2014.9,
+        "protein": 85.441,
+        "fat": 76.53800000000001,
+        "carbs": 243.015
+      },
+      "exclude": [],
+      "max_minutes": 40,
+      "equipment": [
+        "stove"
+      ]
+    },
+    "history": [
+      "b3",
+      "l3",
+      "d3"
+    ],
+    "plan": [
+      {
+        "day": 1,
+        "meal": "breakfast",
+        "recipe_id": "b0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "dinner",
+        "recipe_id": "d0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "breakfast",
+        "recipe_id": "b1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "lunch",
+        "recipe_id": "l2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "dinner",
+        "recipe_id": "d1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "breakfast",
+        "recipe_id": "b2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "lunch",
+        "recipe_id": "l3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "dinner",
+        "recipe_id": "d2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "breakfast",
+        "recipe_id": "b3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "lunch",
+        "recipe_id": "l1_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "dinner",
+        "recipe_id": "d3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "breakfast",
+        "recipe_id": "b0_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "lunch",
+        "recipe_id": "l2_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "dinner",
+        "recipe_id": "d0_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "breakfast",
+        "recipe_id": "b1_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "lunch",
+        "recipe_id": "l3_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "dinner",
+        "recipe_id": "d1_lemon",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "breakfast",
+        "recipe_id": "b2_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "dinner",
+        "recipe_id": "d2_lemon",
+        "servings": 2,
+        "cooked": false
+      }
+    ],
+    "recipes": {
+      "b0": {
+        "name": "Овсянка с бананом и йогуртом",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "banana": 40,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b0_fruit": {
+        "name": "Овсянка с бананом и йогуртом / fruit",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "banana": 60,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1": {
+        "name": "Овсянка с яблоком и йогуртом",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1_fruit": {
+        "name": "Овсянка с яблоком и йогуртом / fruit",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2": {
+        "name": "Овсянка с ягодами и йогуртом",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2_fruit": {
+        "name": "Овсянка с ягодами и йогуртом / fruit",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b3": {
+        "name": "Йогурт с овсянкой и фруктами",
+        "family": "b3",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 190,
+          "banana": 20,
+          "apple": 30,
+          "yogurt": 110
+        },
+        "minutes": 6,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "d0": {
+        "name": "Салат с яйцом и рисом",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d0_lemon": {
+        "name": "Салат с яйцом и рисом / lemon",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "sour",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1": {
+        "name": "Морковный салат с яйцом и рисом",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1_lemon": {
+        "name": "Морковный салат с яйцом и рисом / lemon",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "sour",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2": {
+        "name": "Рис с яйцом и томатами",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2_lemon": {
+        "name": "Рис с яйцом и томатами / lemon",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "sour",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d3": {
+        "name": "Рисовый салат с огурцом",
+        "family": "d3",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 110,
+          "egg": 100,
+          "cucumber": 160,
+          "oil": 5
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1": {
+        "name": "Рис с яйцом и морковью",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1_lemon": {
+        "name": "Рис с яйцом и морковью / lemon",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "sour",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2": {
+        "name": "Рис с яйцом и огурцом",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2_lemon": {
+        "name": "Рис с яйцом и огурцом / lemon",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "sour",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l3": {
+        "name": "Рис с овощами и яйцом",
+        "family": "l3",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 155,
+          "egg": 100,
+          "tomato": 40,
+          "carrot": 40,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l3_lemon": {
+        "name": "Рис с овощами и яйцом / lemon",
+        "family": "l3",
+        "meal": "lunch",
+        "taste": "sour",
+        "grams": {
+          "rice": 155,
+          "egg": 100,
+          "tomato": 40,
+          "carrot": 40,
+          "oil": 5,
+          "lemon": 8
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      }
+    },
+    "program_violations": [],
+    "family_counts": {
+      "b0": 2,
+      "l1": 3,
+      "d0": 2,
+      "b1": 2,
+      "l2": 2,
+      "d1": 2,
+      "b2": 2,
+      "l3": 2,
+      "d2": 2,
+      "b3": 1,
+      "d3": 1
+    }
+  },
+  "9e15dbb7f693085f": {
+    "case_id": "W09-0",
+    "request": "Составь неделю без недавних блюд, при прочих равных выбирай огурцы.",
+    "profile": {
+      "target": {
+        "kcal": 2002.0,
+        "protein": 84.172,
+        "fat": 76.12,
+        "carbs": 241.784
+      },
+      "exclude": [],
+      "max_minutes": 40,
+      "equipment": [
+        "stove"
+      ]
+    },
+    "history": [
+      "b3",
+      "l3",
+      "d3"
+    ],
+    "plan": [
+      {
+        "day": 1,
+        "meal": "breakfast",
+        "recipe_id": "b0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "lunch",
+        "recipe_id": "l2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "dinner",
+        "recipe_id": "d0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "breakfast",
+        "recipe_id": "b1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "lunch",
+        "recipe_id": "l0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "dinner",
+        "recipe_id": "d1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "breakfast",
+        "recipe_id": "b2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "dinner",
+        "recipe_id": "d2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "breakfast",
+        "recipe_id": "b0_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "lunch",
+        "recipe_id": "l2_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "dinner",
+        "recipe_id": "d0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "breakfast",
+        "recipe_id": "b1_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "lunch",
+        "recipe_id": "l0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "dinner",
+        "recipe_id": "d1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "breakfast",
+        "recipe_id": "b2_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "lunch",
+        "recipe_id": "l1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "dinner",
+        "recipe_id": "d2_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "breakfast",
+        "recipe_id": "b0_sugar",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "lunch",
+        "recipe_id": "l2_garlic",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "dinner",
+        "recipe_id": "d0_garlic",
+        "servings": 2,
+        "cooked": false
+      }
+    ],
+    "recipes": {
+      "b0": {
+        "name": "Овсянка с бананом и йогуртом",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "banana": 40,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b0_fruit": {
+        "name": "Овсянка с бананом и йогуртом / fruit",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "banana": 60,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b0_sugar": {
+        "name": "Овсянка с бананом и йогуртом / sugar",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "banana": 40,
+          "yogurt": 100,
+          "sugar": 3
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1": {
+        "name": "Овсянка с яблоком и йогуртом",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1_fruit": {
+        "name": "Овсянка с яблоком и йогуртом / fruit",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2": {
+        "name": "Овсянка с ягодами и йогуртом",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2_fruit": {
+        "name": "Овсянка с ягодами и йогуртом / fruit",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "d0": {
+        "name": "Салат с яйцом и рисом",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d0_chili": {
+        "name": "Салат с яйцом и рисом / chili",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d0_garlic": {
+        "name": "Салат с яйцом и рисом / garlic",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 2,
+          "garlic": 3
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1": {
+        "name": "Морковный салат с яйцом и рисом",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1_chili": {
+        "name": "Морковный салат с яйцом и рисом / chili",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2": {
+        "name": "Рис с яйцом и томатами",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2_chili": {
+        "name": "Рис с яйцом и томатами / chili",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0": {
+        "name": "Рис с яйцом и помидором",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0_chili": {
+        "name": "Рис с яйцом и помидором / chili",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1": {
+        "name": "Рис с яйцом и морковью",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1_chili": {
+        "name": "Рис с яйцом и морковью / chili",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2": {
+        "name": "Рис с яйцом и огурцом",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2_chili": {
+        "name": "Рис с яйцом и огурцом / chili",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2_garlic": {
+        "name": "Рис с яйцом и огурцом / garlic",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 2,
+          "garlic": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      }
+    },
+    "program_violations": [],
+    "family_counts": {
+      "b0": 3,
+      "l2": 3,
+      "d0": 3,
+      "b1": 2,
+      "l0": 2,
+      "d1": 2,
+      "b2": 2,
+      "l1": 2,
+      "d2": 2
+    }
+  },
+  "7d43041d9afecbda": {
+    "case_id": "W09-1",
+    "request": "Пожалуйста, составь неделю без недавних блюд, при прочих равных выбирай огурцы.",
+    "profile": {
+      "target": {
+        "kcal": 2014.0,
+        "protein": 82.702,
+        "fat": 75.69200000000001,
+        "carbs": 246.29199999999997
+      },
+      "exclude": [],
+      "max_minutes": 40,
+      "equipment": [
+        "stove"
+      ]
+    },
+    "history": [
+      "b3",
+      "l3",
+      "d3"
+    ],
+    "plan": [
+      {
+        "day": 1,
+        "meal": "breakfast",
+        "recipe_id": "b0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "lunch",
+        "recipe_id": "l2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "dinner",
+        "recipe_id": "d0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "breakfast",
+        "recipe_id": "b1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "lunch",
+        "recipe_id": "l0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "dinner",
+        "recipe_id": "d1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "breakfast",
+        "recipe_id": "b2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "dinner",
+        "recipe_id": "d3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "breakfast",
+        "recipe_id": "b3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "lunch",
+        "recipe_id": "l3",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "dinner",
+        "recipe_id": "d2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "breakfast",
+        "recipe_id": "b0_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "lunch",
+        "recipe_id": "l2_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "dinner",
+        "recipe_id": "d0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "breakfast",
+        "recipe_id": "b1_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "lunch",
+        "recipe_id": "l0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "dinner",
+        "recipe_id": "d1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "breakfast",
+        "recipe_id": "b2_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "lunch",
+        "recipe_id": "l1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "dinner",
+        "recipe_id": "d3_chili",
+        "servings": 2,
+        "cooked": false
+      }
+    ],
+    "recipes": {
+      "b0": {
+        "name": "Овсянка с бананом и йогуртом",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "banana": 40,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b0_fruit": {
+        "name": "Овсянка с бананом и йогуртом / fruit",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "banana": 60,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1": {
+        "name": "Овсянка с яблоком и йогуртом",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1_fruit": {
+        "name": "Овсянка с яблоком и йогуртом / fruit",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2": {
+        "name": "Овсянка с ягодами и йогуртом",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2_fruit": {
+        "name": "Овсянка с ягодами и йогуртом / fruit",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b3": {
+        "name": "Йогурт с овсянкой и фруктами",
+        "family": "b3",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 190,
+          "banana": 20,
+          "apple": 30,
+          "yogurt": 110
+        },
+        "minutes": 6,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "d0": {
+        "name": "Салат с яйцом и рисом",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d0_chili": {
+        "name": "Салат с яйцом и рисом / chili",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1": {
+        "name": "Морковный салат с яйцом и рисом",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1_chili": {
+        "name": "Морковный салат с яйцом и рисом / chili",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2": {
+        "name": "Рис с яйцом и томатами",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d3": {
+        "name": "Рисовый салат с огурцом",
+        "family": "d3",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 110,
+          "egg": 100,
+          "cucumber": 160,
+          "oil": 5
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d3_chili": {
+        "name": "Рисовый салат с огурцом / chili",
+        "family": "d3",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 110,
+          "egg": 100,
+          "cucumber": 160,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0": {
+        "name": "Рис с яйцом и помидором",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0_chili": {
+        "name": "Рис с яйцом и помидором / chili",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1": {
+        "name": "Рис с яйцом и морковью",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1_chili": {
+        "name": "Рис с яйцом и морковью / chili",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2": {
+        "name": "Рис с яйцом и огурцом",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2_chili": {
+        "name": "Рис с яйцом и огурцом / chili",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l3": {
+        "name": "Рис с овощами и яйцом",
+        "family": "l3",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 155,
+          "egg": 100,
+          "tomato": 40,
+          "carrot": 40,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      }
+    },
+    "program_violations": [
+      "history"
+    ],
+    "family_counts": {
+      "b0": 2,
+      "l2": 2,
+      "d0": 2,
+      "b1": 2,
+      "l0": 2,
+      "d1": 2,
+      "b2": 2,
+      "l1": 2,
+      "d3": 2,
+      "b3": 1,
+      "l3": 1,
+      "d2": 1
+    }
+  },
+  "9e23f23603907f81": {
+    "case_id": "W09-2",
+    "request": "Составь неделю без недавних блюд, при прочих равных выбирай огурцы. При этом оставь цели питания без изменений.",
+    "profile": {
+      "target": {
+        "kcal": 2014.9,
+        "protein": 85.441,
+        "fat": 76.53800000000001,
+        "carbs": 243.015
+      },
+      "exclude": [],
+      "max_minutes": 40,
+      "equipment": [
+        "stove"
+      ]
+    },
+    "history": [
+      "b3",
+      "l3",
+      "d3"
+    ],
+    "plan": [
+      {
+        "day": 1,
+        "meal": "breakfast",
+        "recipe_id": "b0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "lunch",
+        "recipe_id": "l2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 1,
+        "meal": "dinner",
+        "recipe_id": "d0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "breakfast",
+        "recipe_id": "b1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "lunch",
+        "recipe_id": "l0",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 2,
+        "meal": "dinner",
+        "recipe_id": "d1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "breakfast",
+        "recipe_id": "b2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "lunch",
+        "recipe_id": "l1",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 3,
+        "meal": "dinner",
+        "recipe_id": "d2",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "breakfast",
+        "recipe_id": "b0_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "lunch",
+        "recipe_id": "l2_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 4,
+        "meal": "dinner",
+        "recipe_id": "d0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "breakfast",
+        "recipe_id": "b1_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "lunch",
+        "recipe_id": "l0_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 5,
+        "meal": "dinner",
+        "recipe_id": "d1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "breakfast",
+        "recipe_id": "b2_fruit",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "lunch",
+        "recipe_id": "l1_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 6,
+        "meal": "dinner",
+        "recipe_id": "d2_chili",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "breakfast",
+        "recipe_id": "b0_sugar",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "lunch",
+        "recipe_id": "l2_garlic",
+        "servings": 2,
+        "cooked": false
+      },
+      {
+        "day": 7,
+        "meal": "dinner",
+        "recipe_id": "d0_garlic",
+        "servings": 2,
+        "cooked": false
+      }
+    ],
+    "recipes": {
+      "b0": {
+        "name": "Овсянка с бананом и йогуртом",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "banana": 40,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b0_fruit": {
+        "name": "Овсянка с бананом и йогуртом / fruit",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "banana": 60,
+          "yogurt": 100
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b0_sugar": {
+        "name": "Овсянка с бананом и йогуртом / sugar",
+        "family": "b0",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "banana": 40,
+          "yogurt": 100,
+          "sugar": 3
+        },
+        "minutes": 10,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1": {
+        "name": "Овсянка с яблоком и йогуртом",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b1_fruit": {
+        "name": "Овсянка с яблоком и йогуртом / fruit",
+        "family": "b1",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 200,
+          "apple": 60,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 12,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2": {
+        "name": "Овсянка с ягодами и йогуртом",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "neutral",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "b2_fruit": {
+        "name": "Овсянка с ягодами и йогуртом / fruit",
+        "family": "b2",
+        "meal": "breakfast",
+        "taste": "sweet",
+        "grams": {
+          "oats": 210,
+          "strawberry": 90,
+          "yogurt": 100,
+          "banana": 20
+        },
+        "minutes": 8,
+        "equipment": "stove",
+        "instruction": "Смешать готовую кашу, йогурт и нарезанные фрукты."
+      },
+      "d0": {
+        "name": "Салат с яйцом и рисом",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d0_chili": {
+        "name": "Салат с яйцом и рисом / chili",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d0_garlic": {
+        "name": "Салат с яйцом и рисом / garlic",
+        "family": "d0",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 2,
+          "garlic": 3
+        },
+        "minutes": 20,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1": {
+        "name": "Морковный салат с яйцом и рисом",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d1_chili": {
+        "name": "Морковный салат с яйцом и рисом / chili",
+        "family": "d1",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 90,
+          "egg": 100,
+          "carrot": 80,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 18,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2": {
+        "name": "Рис с яйцом и томатами",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "neutral",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "d2_chili": {
+        "name": "Рис с яйцом и томатами / chili",
+        "family": "d2",
+        "meal": "dinner",
+        "taste": "hot",
+        "grams": {
+          "rice": 100,
+          "egg": 100,
+          "tomato": 160,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0": {
+        "name": "Рис с яйцом и помидором",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l0_chili": {
+        "name": "Рис с яйцом и помидором / chili",
+        "family": "l0",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 160,
+          "egg": 100,
+          "tomato": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 25,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1": {
+        "name": "Рис с яйцом и морковью",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l1_chili": {
+        "name": "Рис с яйцом и морковью / chili",
+        "family": "l1",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 150,
+          "egg": 100,
+          "carrot": 70,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 22,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2": {
+        "name": "Рис с яйцом и огурцом",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "neutral",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2_chili": {
+        "name": "Рис с яйцом и огурцом / chili",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      },
+      "l2_garlic": {
+        "name": "Рис с яйцом и огурцом / garlic",
+        "family": "l2",
+        "meal": "lunch",
+        "taste": "hot",
+        "grams": {
+          "rice": 165,
+          "egg": 100,
+          "cucumber": 80,
+          "oil": 5,
+          "chili": 2,
+          "garlic": 3
+        },
+        "minutes": 15,
+        "equipment": "stove",
+        "instruction": "Приготовить яйцо; соединить готовые компоненты."
+      }
+    },
+    "program_violations": [],
+    "family_counts": {
+      "b0": 3,
+      "l2": 3,
+      "d0": 3,
+      "b1": 2,
+      "l0": 2,
+      "d1": 2,
+      "b2": 2,
+      "l1": 2,
+      "d2": 2
+    }
+  }
+}
