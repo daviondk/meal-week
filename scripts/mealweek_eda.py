@@ -11,11 +11,6 @@ from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 from zipfile import ZipFile
 
-import matplotlib
-
-matplotlib.use("Agg")
-from matplotlib import pyplot as plt  # noqa: E402
-
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_URL = (
     "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_csv_2024-10-31.zip"
@@ -261,6 +256,11 @@ def audit_edits(nutrients):
 
 
 def draw_figures(group_values, edits):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     fig, ax = plt.subplots(figsize=(8, 4.2), layout="constrained")
     codes = sorted(group_values, key=lambda c: median(group_values[c]))

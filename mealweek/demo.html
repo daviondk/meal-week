@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MealWeek · Меню на неделю</title>
+<style>
+:root {
+  --ink: #19392f; --muted: #64746b; --paper: #f7f6ef; --line: #e3e7df;
+  --green: #165741; --lime: #e0f6a0; --mint: #eff8e4;
+  font: 16px/1.45 system-ui, sans-serif; color: var(--ink); background: var(--paper);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0 }
+main, header { width: min(1216px, 94%); margin: auto }
+header, .bar, .row, nav, .brand { display: flex; align-items: center; gap: 14px }
+header { height: 82px; border-bottom: 1px solid #d6ddd4 }
+.brand { gap: 9px; font-size: 24px; font-weight: 760; letter-spacing: -1px; margin-right: auto }
+.bar { justify-content: space-between; flex-wrap: wrap; margin: 29px 0 23px }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; margin: 0; line-height: 1.12 }
+h1 { font-size: clamp(36px, 4.5vw, 58px); letter-spacing: -.042em }
+h2 { font-size: 33px; letter-spacing: -.035em }
+p { margin: 0 }
+a, button, select, summary { cursor: pointer }
+a, button { font: 600 14px system-ui, sans-serif; color: inherit; text-decoration: none }
+button { background: transparent; padding: 9px 13px; border: 0; border-radius: 10px }
+button:hover, a:hover { background: #e3eade }
+button:disabled { opacity: .53; cursor: default }
+:focus-visible { outline: 3px solid #e59738; outline-offset: 3px }
+.pill { font-size: 13px; background: #e4ecdf; border-radius: 28px; padding: 7px 13px }
+#profile { font-size: 15px; color: var(--muted) }
+.layout { display: grid; grid-template-columns: minmax(316px, 30%) minmax(0, 1fr);
+  gap: 22px; align-items: start; padding-bottom: 42px }
+form, article { border-radius: 22px; overflow: hidden }
+form { padding: 25px; background: var(--ink); color: white; position: relative }
+.produce { position: absolute; width: 140px; top: -3px; right: -9px }
+form h2 { position: relative; max-width: 175px; padding-bottom: 24px }
+label, .hint, #stats { color: #c4d6ca; font-size: 13px }
+label { display: block; font-weight: 600; margin-bottom: 7px }
+select, textarea { width: 100%; font: inherit; border-radius: 11px; border: none }
+select { color: white; background: #305347; padding: 10px; font-size: 14px; margin-bottom: 17px }
+textarea { display: block; padding: 14px; resize: vertical; min-height: 96px; color: var(--ink);
+  background: #fffef9; margin-bottom: 10px }
+textarea[readonly] { cursor: default }
+.action { width: 100%; padding: 14px; font-size: 16px; background: var(--lime);
+  margin-top: 20px; color: var(--ink); display: flex; justify-content: center; gap: 12px }
+.action:enabled:hover { background: #c5ee6a }
+#cancel { margin-top: 5px; width: 100% }
+#cancel:hover { background: #305347 }
+#notice { margin-top: 15px; font-size: 15px; line-height: 1.5; white-space: pre-wrap }
+#notice:empty { display: none }
+#notice[data-error="true"] { color: #ffd2be }
+#stats { margin: 14px 0 0 }
+details { margin-top: 10px; font-size: 14px }
+#answer { margin-top: 9px; white-space: pre-wrap; overflow-wrap: anywhere }
+#model { margin: 13px 10px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere }
+article { background: white; border: 1px solid var(--line) }
+nav { padding: 16px 21px; gap: 3px; flex-wrap: wrap }
+nav [aria-pressed=true] { color: white; background: var(--green) }
+#version { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--muted) }
+#version.draft { color: #35650e }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums }
+th, td { padding: 12px 15px; border-top: 1px solid var(--line); text-align: left; vertical-align: top }
+tr > :first-child { padding-left: 23px }
+tr > :last-child { padding-right: 21px }
+thead { color: var(--muted); background: #f7f9f5; font-size: 13px }
+tbody th { white-space: nowrap; font-size: 13px }
+td { font-weight: 500 }
+td small { display: block; color: var(--muted); margin-top: 4px; font-weight: 400 }
+td.changed { background: var(--mint); font-weight: 650 }
+del { font-size: 13px; font-weight: normal; color: #6a735f; display: block; margin-bottom: 4px }
+.meals { table-layout: fixed }
+.meals th:first-child { width: 90px }
+.numbers td, .shopping td { text-align: right }
+.numbers thead th:not(:first-child), .shopping thead th:not(:first-child) { text-align: right }
+.shopping tbody th { white-space: normal; font-size: 14px; font-weight: 500 }
+caption { text-align: left; font-size: 13px; color: var(--muted); padding: 0 21px 15px }
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 300px minmax(0, 1fr); gap: 14px }
+  form { padding: 18px }
+  .produce { width: 115px }
+  td, th { padding: 10px }
+  tr > :first-child { padding-left: 14px }
+  tr > :last-child { padding-right: 14px }
+  .meals th:first-child { width: 74px }
+  nav { padding: 13px 9px }
+  nav button { padding: 9px }
+}
+@media (max-width: 790px) {
+  .layout { grid-template-columns: 1fr }
+  header { gap: 10px; flex-wrap: wrap; height: auto; padding: 14px 0 }
+  .brand { font-size: 21px }
+  .bar { margin: 18px 0; gap: 7px }
+  h2 { font-size: 28px }
+  form h2 { max-width: calc(100% - 96px); padding: 6px 0 20px }
+  .produce { width: 97px }
+  #model { margin-bottom: 2px }
+}
+@media (max-width: 560px) {
+  #mode { order: 4; width: 100%; text-align: center; padding: 4px }
+  #version { width: 100%; margin: 6px 7px 0 }
+  #reset { padding: 7px }
+  .meals thead { display: none }
+  .meals tr { display: grid; grid-template-columns: 1fr }
+  .meals tbody th { background: #f7f9f5; padding: 8px 14px }
+  .meals td { padding: 10px 14px 10px 96px; position: relative }
+  .meals td::before { content: attr(data-meal); font-weight: 400; position: absolute;
+    left: 14px; color: var(--muted); font-size: 13px }
+  .numbers td, .numbers th { font-size: 12px; padding: 10px 4px }
+  .numbers tr > :first-child { padding-left: 8px }
+  .numbers tr > :last-child { padding-right: 8px }
+  .shopping td { white-space: nowrap }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" fill="#165741" rx="13"/>
+      <path d="M6 22h28C32 36 8 36 6 22Z" fill="#e0f6a0"/>
+      <path d="M19 19Q20 9 9 9Q9 19 19 19M21 19Q20 6 32 6Q33 18 21 19" fill="#e0f6a0"/>
+    </svg>
+    MealWeek
+  </div>
+  <span id="mode" class="pill">Подключение…</span>
+  <button id="reset" disabled>↺ Сбросить</button>
+  <a href="/docs" target="_blank" rel="noopener">API ↗</a>
+</header>
+<main>
+  <div class="bar"><h1>Меню на неделю</h1><p id="profile"></p></div>
+  <div class="layout">
+    <aside>
+      <form id="request">
+        <svg class="produce" viewBox="0 0 150 130" aria-hidden="true">
+          <g transform="rotate(-20 75 54)">
+            <path fill="#61944b" d="M81 86C46 10 101-26 141-4Q164 65 81 86"/>
+            <path d="M81 86 122 3m-31 63-4-31m13 13 32-16m-24 0-5-23" stroke="#a3bf70" stroke-width="2.6" fill="none"/>
+          </g>
+          <path fill="#e2ec99" d="M63 63Q60 20 24 14Q16 49 63 63"/>
+          <path d="M65 64 32 25" stroke="#739855" stroke-width="2" fill="none"/>
+          <path d="M85 65Q115 55 145 100Q107 129 85 65" fill="#ccde75"/>
+          <path d="M85 65 136 101" stroke="#739855" stroke-width="2"/>
+          <path d="M69 51C36 32-2 86 45 112C89 137 123 106 108 69Q98 46 69 51" fill="#f27145"/>
+          <path d="M32 77Q35 65 45 64" stroke="#ffb787" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path fill="#31552f" d="M71 57 49 55 64 63 57 77 74 66 90 76 81 62 99 53 78 56 77 39Z"/>
+        </svg>
+        <h2>Что будем менять?</h2>
+        <label for="scenario">Пример запроса</label>
+        <select id="scenario" disabled></select>
+        <label for="prompt">Запрос к MealWeek</label>
+        <textarea id="prompt" rows="4" required disabled></textarea>
+        <p id="help" class="hint"></p>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <details id="details" hidden><summary>Ответ целиком</summary><p id="answer"></p></details>
+        <p id="stats" hidden></p>
+        <button id="run" class="action" disabled>Подготовить черновик <span aria-hidden="true">→</span></button>
+        <button id="confirm" class="action" type="button" hidden>Подтвердить и сохранить</button>
+        <button id="cancel" type="button" hidden>Отменить правки</button>
+      </form>
+      <p id="model"></p>
+    </aside>
+    <article>
+      <nav aria-label="Состав меню">
+        <button id="meals" aria-pressed="true">Блюда</button>
+        <button id="numbers" aria-pressed="false">КБЖУ</button>
+        <button id="shopping" aria-pressed="false">Покупки</button>
+        <span id="version"></span>
+      </nav>
+      <table id="menu"></table>
+    </article>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const meals = {breakfast: "Завтрак", lunch: "Обед", dinner: "Ужин"};
+const titles = {
+  T01: "Неделя без яблок и лимона", T08: "Острый обед с чесноком",
+  T09: "Кислинка без лимона", T23: "Два варианта обеда",
+  T29: "Три варианта обеда", H07: "Замена ужина",
+  H11: "Рецепт вне каталога", H14: "Обед с дробными порциями"
+};
+const suffixes = {fruit: "больше банана", sugar: "с сахаром", chili: "с чили", garlic: "с чили и чесноком", lemon: "с лимоном"};
+const fmt = n => n.toLocaleString("ru-RU", {maximumFractionDigits: 2});
+let examples, catalog, token, state, pending, replay, busy, view = "meals";
+
+async function api(url, data, auth = false) {
+  const headers = {};
+  if (auth) headers.Authorization = "Bearer " + token;
+  if (data) headers["Content-Type"] = "application/json";
+  const response = await fetch(url, {method: data ? "POST" : "GET", headers,
+    body: data && JSON.stringify(data), cache: "no-store", redirect: "error"});
+  const result = await response.json();
+  if (!response.ok) throw new Error(typeof result.detail === "string" ? result.detail : "Ошибка HTTP " + response.status);
+  return result;
+}
+
+function node(parent, tag, text = "") {
+  const child = document.createElement(tag);
+  child.textContent = text;
+  parent.append(child);
+  return child;
+}
+
+function cell(row, before, after, label) {
+  const td = node(row, "td");
+  if (before !== after) {
+    td.className = "changed";
+    node(td, "del", before);
+  }
+  node(td, "span", after);
+  if (label) td.dataset.meal = label;
+  return td;
+}
+
+function dish(slot) {
+  const [base, suffix] = catalog.recipes[slot.recipe_id].name.split(" / ");
+  const name = suffix ? base + " · " + (suffixes[suffix] || suffix) : base;
+  return name + " × " + fmt(slot.servings);
+}
+
+function nutrients(plan, day, key) {
+  let total = 0;
+  for (const slot of plan.filter(s => s.day === day)) {
+    for (const [id, weight] of Object.entries(catalog.recipes[slot.recipe_id].grams)) {
+      total += catalog.ingredients[id].nutrients[key] * weight * slot.servings / 100;
+    }
+  }
+  return total;
+}
+
+function render() {
+  if (!state) return;
+  const plan = pending?.outcome || state;
+  const old = state.plan;
+  $("version").textContent = pending ? "Черновик · не сохранён" : "Версия " + state.version;
+  $("version").className = pending ? "draft" : "";
+  const table = $("menu");
+  table.replaceChildren();
+  table.className = view;
+  for (const button of document.querySelectorAll("nav button")) button.setAttribute("aria-pressed", button.id === view);
+  const labels = {
+    meals: ["День", ...Object.values(meals)],
+    numbers: ["День", "Ккал", "Белки, г", "Жиры, г", "Углеводы, г"],
+    shopping: ["Продукт", "На неделю"]
+  };
+  const hints = {meals: "После × указано число порций.", numbers: "Суммарно за день.", shopping: "Вес по рецептам на семь дней."};
+  node(table, "caption", hints[view] + (pending ? " Зачёркнуто то, что изменится." : ""));
+  const head = node(node(table, "thead"), "tr");
+  for (const title of labels[view]) node(head, "th", title).scope = "col";
+  const body = node(table, "tbody");
+  if (view === "shopping") {
+    const grams = value => value ? fmt(value) + " г" : "—";
+    for (const id of new Set([...Object.keys(state.shopping), ...Object.keys(plan.shopping)])) {
+      if (!plan.shopping[id] && !state.shopping[id]) continue;
+      const tr = node(body, "tr");
+      node(tr, "th", catalog.ingredients[id].name).scope = "row";
+      cell(tr, grams(state.shopping[id]), grams(plan.shopping[id]));
+    }
+    return;
+  }
+  for (let day = 1; day <= 7; day++) {
+    const row = node(body, "tr");
+    node(row, "th", "День " + day).scope = "row";
+    if (view === "numbers") {
+      for (const key of ["kcal", "protein", "fat", "carbs"]) {
+        const before = state.days?.[day-1]?.[key] ?? nutrients(old, day, key);
+        const after = plan.days?.[day-1]?.[key] ?? before;
+        cell(row, fmt(before), fmt(after));
+      }
+    } else {
+      for (const [meal, label] of Object.entries(meals)) {
+        const match = slot => slot.day === day && slot.meal === meal;
+        const actual = plan.plan.find(match);
+        const td = cell(row, dish(old.find(match)), dish(actual), label);
+        node(td, "small", actual.recipe_id + " · " + catalog.recipes[actual.recipe_id].minutes + " мин");
+      }
+    }
+  }
+}
+
+function controls() {
+  const locked = !state || busy;
+  const done = replay && state?.version > 1;
+  $("scenario").disabled = busy || !examples?.length || !!pending;
+  $("reset").disabled = busy;
+  $("prompt").disabled = locked || !!pending;
+  $("prompt").readOnly = replay;
+  $("run").hidden = !!pending || done;
+  $("run").disabled = locked || !$("prompt").value.trim();
+  $("confirm").hidden = $("cancel").hidden = !pending;
+  $("confirm").disabled = locked;
+  $("cancel").disabled = locked || !!pending?.sent;
+  $("confirm").textContent = pending?.sent ? "Повторить подтверждение" : "Подтвердить и сохранить";
+}
+
+async function task(message, action) {
+  if (busy) return;
+  busy = true;
+  controls();
+  $("notice").dataset.error = "false";
+  $("notice").textContent = message;
+  try { await action(); }
+  catch (error) {
+    $("notice").dataset.error = "true";
+    $("notice").textContent = error.message + " Попробуйте ещё раз или сбросьте сессию.";
+  } finally { busy = false; controls(); }
+}
+
+function clearResult() {
+  pending = null;
+  $("details").open = false;
+  $("details").hidden = $("stats").hidden = true;
+  $("notice").textContent = "";
+  render();
+}
+
+async function reset() {
+  state = token = null;
+  clearResult();
+  $("menu").replaceChildren();
+  $("profile").textContent = $("version").textContent = "";
+  const example = examples[$("scenario").selectedIndex];
+  $("prompt").value = example.text;
+  const session = await api("/v1/sessions", {variant: example.variant});
+  token = session.token;
+  state = await api("/v1/menu", null, true);
+  $("profile").textContent = "Учебный профиль " + (example.variant + 1) + " · " + fmt(state.profile.target.kcal) + " ккал в день";
+  view = "meals";
+  render();
+}
+
+async function init() {
+  const ready = await api("/readyz");
+  replay = ready.provider === "replay";
+  $("mode").textContent = ({replay: "Записанные ответы", local: "Локальная модель", openrouter: "OpenRouter"})[ready.provider];
+  $("model").textContent = ready.method + " · " + ready.model;
+  $("help").textContent = replay ? "Ответы модели записаны заранее. Каждый пример открывает новую тестовую сессию."
+    : "Можно изменить текст. Используйте только вымышленные данные. Смена примера создаёт новую сессию.";
+  catalog = await api("/v1/catalog");
+  examples = await api("/v1/examples");
+  $("scenario").replaceChildren();
+  for (const e of examples) {
+    node($("scenario"), "option", e.id + " · " + (titles[e.id] || e.text));
+  }
+  $("scenario").selectedIndex = Math.max(0, examples.findIndex(e => e.id === "T01"));
+  await reset();
+}
+
+$("request").onsubmit = event => {
+  event.preventDefault();
+  if (pending || $("run").hidden || $("run").disabled) return;
+  task("Проверяем меню и считаем КБЖУ…", async () => {
+    const result = await api("/v1/infer", {text: $("prompt").value.trim()}, true);
+    $("stats").hidden = false;
+    const steps = replay ? "повторено шагов " : "вызовов модели ";
+    $("stats").textContent = result.branch + " · " + steps + result.calls + " · " + fmt(result.elapsed_ms / 1000) + " с";
+    const outcome = result.outcome;
+    if (outcome.status !== "preview") {
+      $("notice").textContent = result.text;
+      return;
+    }
+    pending = {outcome, operation: crypto.randomUUID()};
+    const changes = outcome.plan.filter(s => {
+      const before = state.plan.find(b => b.meal === s.meal && b.day === s.day);
+      return s.recipe_id !== before.recipe_id || s.servings !== before.servings;
+    }).length;
+    $("notice").textContent = changes ? "Изменения в меню — " + changes + " из 21. Проверьте блюда и покупки перед подтверждением."
+      : "Блюда и порции остались прежними.";
+    $("answer").textContent = result.text;
+    $("details").hidden = false;
+    view = "meals";
+    render();
+  });
+};
+
+$("confirm").onclick = () => task("Сохраняем меню…", async () => {
+  // If the receipt is lost, retry the same operation before allowing further changes.
+  pending.sent = true;
+  const {outcome, operation} = pending;
+  await api("/v1/confirm", {preview_id: outcome.preview_id, version: outcome.base_version,
+    operation_id: operation, user_confirmed: true}, true);
+  state = await api("/v1/menu", null, true);
+  clearResult();
+  $("notice").textContent = "Меню и покупки сохранены в тестовой сессии." +
+    (replay ? " Выберите другой пример или сбросьте сессию." : "");
+});
+
+for (const tab of document.querySelectorAll("nav button")) tab.onclick = () => { view = tab.id; render(); };
+$("cancel").onclick = () => { clearResult(); controls(); };
+$("prompt").oninput = () => { $("notice").textContent = ""; $("stats").hidden = true; controls(); };
+$("scenario").onchange = () => task("Открываем пример…", reset);
+$("reset").onclick = () => task("Сбрасываем сессию…", init);
+task("Загружаем меню…", init);
+</script>
+</body>
+</html>
