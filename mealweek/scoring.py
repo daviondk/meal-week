@@ -6,9 +6,10 @@ from collections import defaultdict
 
 def evaluate(case, prediction, catalog):
     gold = case["gold"]
+    command = gold["command"]
     actual = prediction.get("command") or {}
     mismatches = []
-    for key, value in gold["command"].items():
+    for key, value in command.items():
         got = actual.get(key)
         if isinstance(value, list):
             equal = isinstance(got, list) and set(got) == set(value)
@@ -49,25 +50,27 @@ def evaluate(case, prediction, catalog):
                 for n, per_100g in catalog["ingredients"][ingredient]["nutrients"].items():
                     sums[slot["day"] - 1][n] += per_100g * grams * servings / 100
                 purchases[ingredient] += grams * servings
-            target_slot = gold["command"].get("action") == "week" or (
-                slot["day"] == gold["command"].get("day")
-                and slot["meal"] == gold["command"].get("meal")
+            target_slot = command.get("action") == "week" or (
+                slot["day"] == command.get("day") and slot["meal"] == command.get("meal")
             )
             excluded = set(original["profile"].get("exclude", []))
             if target_slot:
-                if (
-                    gold["command"]["action"] == "edit"
-                    and gold["command"].get("prefer")
-                    and gold.get("recipe_id")
-                    and slot["recipe_id"] != gold["recipe_id"]
-                ):
-                    violations.append("preferred_edit")
-                excluded.update(gold["command"].get("exclude", []))
-                if gold["command"].get("taste") and recipe["taste"] != gold["command"]["taste"]:
+                if command["action"] == "edit":
+                    for field in ("recipe_id", "servings"):
+                        if field in command and slot[field] != command[field]:
+                            violations.append(f"requested_{field}")
+                    if (
+                        command.get("prefer")
+                        and gold.get("recipe_id")
+                        and slot["recipe_id"] != gold["recipe_id"]
+                    ):
+                        violations.append("preferred_edit")
+                excluded.update(command.get("exclude", []))
+                if command.get("taste") and recipe["taste"] != command["taste"]:
                     violations.append("taste")
-                if recipe["minutes"] > gold["command"].get("max_minutes", 10000):
+                if recipe["minutes"] > command.get("max_minutes", 10000):
                     violations.append("requested_time")
-                if gold["command"].get("avoid_history") and recipe["family"] in {
+                if command.get("avoid_history") and recipe["family"] in {
                     catalog["recipes"][k]["family"]
                     for k in original["history"]
                     if k in catalog["recipes"]
@@ -94,10 +97,10 @@ def evaluate(case, prediction, catalog):
             abs(v - outcome.get("shopping", {}).get(k, -1)) > 1e-6 for k, v in purchases.items()
         ):
             violations.append("shopping")
-        if gold["command"]["action"] == "edit":
+        if command["action"] == "edit":
             before = {(s["day"], s["meal"]): s for s in original["plan"]}
-            touched = (gold["command"]["day"], gold["command"]["meal"])
-            if not gold["command"].get("recipe_id"):
+            touched = (command["day"], command["meal"])
+            if not command.get("recipe_id"):
                 original_recipe = catalog["recipes"][before[touched]["recipe_id"]]
                 changed = next((s for s in plan if (s["day"], s["meal"]) == touched), None)
                 if (

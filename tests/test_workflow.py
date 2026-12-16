@@ -3,6 +3,7 @@
 import copy
 import json
 import unittest
+from unittest.mock import Mock
 
 from test_engine import fixture
 
@@ -121,6 +122,56 @@ class WorkflowTests(unittest.TestCase):
         out = run_workflow(self.public, self.catalog, Client(), max_calls=2)
         self.assertEqual(out["error"], "call_budget_exhausted")
         self.assertIsNone(out["outcome"])
+
+    def test_agent_uses_snapshot_and_rejects_redundant_inspect(self):
+        client = Mock()
+        client.complete.side_effect = [
+            answer("inspect", {"section": "profile"}),
+            answer("prepare", {"action": "week"}),
+            answer("finish", {"result_id": "r1"}),
+        ]
+        out = run_workflow(self.public, self.catalog, client, "agent_v4")
+        messages, tools = client.complete.call_args_list[0].args
+        self.assertNotIn("inspect", messages[0]["content"])
+        self.assertEqual(json.loads(messages[1]["content"])["state"], self.state)
+        self.assertEqual({t["function"]["name"] for t in tools}, {"prepare", "search", "finish"})
+        self.assertEqual([s["tool"] for s in out["trace"]], ["prepare", "finish"])
+        self.assertTrue(out["finished"])
+        self.assertEqual(len(out["calls"]), 3)
+
+    def test_invalid_steps_are_not_dispatched_and_can_be_corrected_in_budget(self):
+        text_only = {"response": {"choices": [{"message": {"content": "Готово"}}]}}
+        multiple = answer("finish", {"result_id": "r1"})
+        tool_calls = multiple["response"]["choices"][0]["message"]["tool_calls"]
+        tool_calls.append({**tool_calls[0], "id": "second"})
+        client = Mock()
+        client.complete.side_effect = [
+            answer("prepare", {"action": "week"}),
+            text_only,
+            multiple,
+            answer("finish", {"result_id": "r1"}),
+        ]
+        out = run_workflow(self.public, self.catalog, client, max_calls=4)
+        self.assertTrue(out["finished"])
+        self.assertTrue(out["state_unchanged"])
+        self.assertEqual([s["step"] for s in out["trace"]], [1, 4])
+        self.assertEqual(len(out["calls"]), 4)
+        for i in (1, 2):
+            self.assertIn("invalid_model_response", out["calls"][i]["protocol_error"])
+            messages = client.complete.call_args_list[i + 1].args[0]
+            self.assertIn("ровно один", messages[-1]["content"])
+            self.assertEqual(sum("tool_calls" in m for m in messages), 1)
+
+    def test_recovery_never_increases_budget_or_changes_historical_protocol(self):
+        for method, expected in (("agent_v4", 3), ("agent_v3", 1), ("baseline_v3", 1)):
+            with self.subTest(method=method):
+                client = Mock()
+                client.complete.return_value = {"response": {"choices": [{"message": {}}]}}
+                out = run_workflow(self.public, self.catalog, client, method, max_calls=3)
+                self.assertEqual(len(out["calls"]), expected)
+                self.assertTrue(out["error"].startswith("invalid_model_response"))
+                self.assertFalse(out["finished"])
+                self.assertEqual(out["trace"], [])
 
     def test_inspect_returns_actual_state_and_rejects_bad_day(self):
         work = Workspace(self.public, self.catalog)

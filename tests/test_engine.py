@@ -231,6 +231,33 @@ class ScoringTests(unittest.TestCase):
         self.assertIn("shopping", result["violations"])
         self.assertFalse(result["passed"])
 
+    def _score_explicit_edit(self, **changes):
+        command = {
+            "action": "edit",
+            "day": 2,
+            "meal": "breakfast",
+            "recipe_id": "breakfast_sweet",
+            "servings": 2,
+        }
+        self.case["gold"].update(command=command, recipe_id=command["recipe_id"])
+        outcome = Session(self.case["public"]["state"], self.catalog).prepare(command)
+        self.prediction.update(command=command, outcome=outcome)
+        self.assertTrue(evaluate(self.case, self.prediction, self.catalog)["passed"])
+        slot = next(s for s in outcome["plan"] if s["day"] == 2 and s["meal"] == "breakfast")
+        slot.update(changes)
+        outcome["days"], outcome["shopping"] = totals(outcome["plan"], self.catalog)
+        return evaluate(self.case, self.prediction, self.catalog)
+
+    def test_explicit_edit_rejects_original_recipe_despite_correct_command(self):
+        result = self._score_explicit_edit(recipe_id="breakfast")
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["violations"], ["requested_recipe_id"])
+
+    def test_explicit_edit_rejects_wrong_servings_within_nutrient_limits(self):
+        result = self._score_explicit_edit(servings=1.9)
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["violations"], ["requested_servings"])
+
     def test_taste_edit_cannot_silently_change_recipe_family(self):
         self.catalog["recipes"]["other"] = {
             **self.catalog["recipes"]["breakfast_sweet"],

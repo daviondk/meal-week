@@ -45,16 +45,27 @@ BASELINE_POLICY = (
 КБЖУ рецептов и текущих дней. Обратной связи после этого вызова в этом режиме нет.
 """
 )
-AGENT_POLICY = (
-    COMMON_POLICY
-    + """
+
+
+def agent_policy(max_calls, *, with_inspect):
+    # Keep the original instructions for the frozen agent_v3 experiment.
+    inspect = (
+        "- inspect: сосредоточиться на профиле, истории или одном дне;\n" if with_inspect else ""
+    )
+    search = (
+        "Не обязательно вызывать inspect/search, если они не нужны."
+        if with_inspect
+        else "Профиль, история и все дни уже в снимке. Используй search только при необходимости."
+    )
+    return (
+        COMMON_POLICY
+        + f"""
 Ты управляешь последовательностью инструментов. На каждом шаге выбери следующий
 инструмент по исходной просьбе и уже полученным результатам:
-- inspect: сосредоточиться на профиле, истории или одном дне;
-- search: получить подходящие карточки, их состав, КБЖУ и время;
+{inspect}- search: получить подходящие карточки, их состав, КБЖУ и время;
 - prepare: проверить конкретную команду и получить черновик либо причину неуспеха;
 - finish: выбрать result_id ранее проверенного результата и завершить работу.
-Порядок не фиксирован. Не обязательно вызывать inspect/search, если они не нужны.
+Порядок не фиксирован. {search}
 Если первая явно желаемая замена не проходит проверку, проверь следующую РАЗРЕШЁННУЮ
 пользователем альтернативу. Если альтернатив нет, infeasible — допустимый ответ.
 После prepare сверяй команду с запросом: не потеряны ли запреты, предпочтения,
@@ -67,9 +78,12 @@ infeasible с complete_search=true, повторный search не найдёт 
 в запросе нет -> finish с полученным result_id. Это корректный ответ.
 При допустимом итоге вызови finish с его result_id; не продолжай поиск без причины.
 Уточнение/отказ тоже нужно сначала prepare, затем finish. Не отвечай свободным
-текстом вместо инструмента. Один вызов инструмента на шаг. Максимум 6 шагов.
+текстом вместо инструмента. Один вызов инструмента на шаг. Максимум {max_calls} шагов.
 """
-)
+    )
+
+
+AGENT_POLICY = agent_policy(6, with_inspect=True)
 
 
 def input_snapshot(public, catalog):
@@ -264,56 +278,85 @@ class Workspace:
         }
 
 
-def run_workflow(public, catalog, client, method="agent_v3", max_calls=6):
-    if method not in ("baseline_v3", "agent_v3"):
+def run_workflow(public, catalog, client, method="agent_v4", max_calls=6):
+    if method not in ("baseline_v3", "agent_v3", "agent_v4"):
         raise ValueError("unknown method")
     workspace = Workspace(public, catalog)
     tools = workflow_tools(catalog)
     baseline = method == "baseline_v3"
+    policy = AGENT_POLICY
+    if baseline:
+        tools = tools[:1]
+        policy = BASELINE_POLICY
+    elif method == "agent_v4":
+        tools = [t for t in tools if t["function"]["name"] != "inspect"]
+        policy = agent_policy(max_calls, with_inspect=False)
+    available = {t["function"]["name"] for t in tools}
     messages = [
-        {"role": "system", "content": BASELINE_POLICY if baseline else AGENT_POLICY},
+        {"role": "system", "content": policy},
         {"role": "user", "content": canonical(input_snapshot(public, catalog))},
     ]
     calls, trace = [], []
     error = None
     start = time.perf_counter()
     for step in range(1 if baseline else max_calls):
-        call = client.complete(copy.deepcopy(messages), tools[:1] if baseline else tools)
+        call = client.complete(copy.deepcopy(messages), tools)
         calls.append(call)
         if call.get("error"):
             error = call["error"]
             break
+        # Validate the whole response before dispatching any tool, including finish.
         try:
             choice = call["response"]["choices"][0]
             if choice.get("finish_reason") == "length":
                 raise ValueError("truncated")
             msg = choice["message"]
             requested = msg.get("tool_calls") or []
-            if len(requested) != 1:
+            if not isinstance(requested, list) or len(requested) != 1:
                 raise ValueError("expected exactly one tool call")
             request = requested[0]
+            call_id = request["id"]
+            if not isinstance(call_id, str) or not call_id:
+                raise ValueError("missing tool call id")
             name = request["function"]["name"]
             args = json.loads(request["function"]["arguments"])
             if baseline and name != "prepare":
                 raise ValueError("baseline requires prepare")
-            observation = workspace.dispatch(name, args)
-            trace.append(
-                {"step": step + 1, "tool": name, "arguments": args, "observation": observation}
-            )
-            messages.append({k: msg[k] for k in ("role", "content", "tool_calls") if k in msg})
-            messages.append(
-                {"role": "tool", "tool_call_id": request["id"], "content": canonical(observation)}
-            )
-            if baseline:
-                if observation.get("result_id"):
-                    workspace.dispatch("finish", {"result_id": observation["result_id"]})
-                else:
-                    error = "invalid_command"
-                break
-            if workspace.selected:
-                break
-        except (KeyError, ValueError, TypeError, IndexError) as exc:
-            error = "invalid_model_response:" + str(exc)
+            if method == "agent_v4" and name not in available:
+                raise ValueError("unknown tool")
+        except (KeyError, ValueError, TypeError, IndexError, AttributeError) as exc:
+            issue = "invalid_model_response:" + str(exc)
+            if method == "agent_v4" and step + 1 < max_calls:
+                # Do not echo malformed tool_calls: they would need matching tool replies.
+                calls[-1] = {**call, "protocol_error": issue}
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            "Ошибка формата. Предыдущий шаг не выполнен. Вызови ровно один "
+                            "доступный инструмент с корректными аргументами JSON. "
+                            f"Осталось шагов: {max_calls - step - 1}."
+                        ),
+                    }
+                )
+                continue
+            error = issue
+            break
+        observation = workspace.dispatch(name, args)
+        trace.append(
+            {"step": step + 1, "tool": name, "arguments": args, "observation": observation}
+        )
+        messages.append({k: msg[k] for k in ("role", "content", "tool_calls") if k in msg})
+        messages.append(
+            {"role": "tool", "tool_call_id": call_id, "content": canonical(observation)}
+        )
+        if baseline:
+            if observation.get("result_id"):
+                workspace.dispatch("finish", {"result_id": observation["result_id"]})
+            else:
+                error = "invalid_command"
+            break
+        if workspace.selected:
             break
     if not workspace.selected and not error:
         error = "call_budget_exhausted"

@@ -178,6 +178,21 @@ def conditional(catalog, identity, split, spec):
     )
 
 
+def unchanged_choices(cases):
+    """Identify conditional requests whose first feasible choice is already on the menu."""
+    unchanged = []
+    for case in cases:
+        if case["category"] != "conditional":
+            continue
+        choice = case["gold"]["command"]
+        if any(
+            all(slot[k] == choice[k] for k in ("day", "meal", "recipe_id", "servings"))
+            for slot in case["public"]["state"]["plan"]
+        ):
+            unchanged.append(case["id"])
+    return unchanged
+
+
 def build_cases(catalog, split):
     if split == "dev":
         cases = [

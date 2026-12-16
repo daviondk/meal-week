@@ -15,16 +15,22 @@ sys.path.insert(0, str(ROOT))
 from mealweek.engine import Session, digest  # noqa: E402
 from mealweek.llm import MODEL  # noqa: E402
 from mealweek.scoring import evaluate, mcnemar  # noqa: E402
-from mealweek.workflow import AGENT_POLICY, BASELINE_POLICY, run_workflow  # noqa: E402
-from mealweek.workflow_data import build_cases  # noqa: E402
+from mealweek.workflow import (  # noqa: E402
+    AGENT_POLICY,
+    BASELINE_POLICY,
+    Workspace,
+    agent_policy,
+    run_workflow,
+)
+from mealweek.workflow_data import build_cases, unchanged_choices  # noqa: E402
 from scripts.analyze_hw3 import describe  # noqa: E402
 from scripts.run_hw3 import PacedClient, load_inputs  # noqa: E402
 
 DEST = ROOT / "reports/hw3/workflow"
-METHODS = ["baseline_v3", "agent_v3"]
 
 
-def snapshot(catalog, cases):
+def snapshot(catalog, cases, agent="agent_v3"):
+    policy = AGENT_POLICY if agent == "agent_v3" else agent_policy(6, with_inspect=False)
     return {
         "model": MODEL,
         "max_calls": 6,
@@ -32,7 +38,7 @@ def snapshot(catalog, cases):
         "max_tokens": 1200,
         "catalog_sha256": digest(catalog),
         "cases_sha256": digest(cases),
-        "prompts": {"baseline_v3": BASELINE_POLICY, "agent_v3": AGENT_POLICY},
+        "prompts": {"baseline_v3": BASELINE_POLICY, agent: policy},
         "sources": {
             str(p.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted((ROOT / "mealweek").glob("*.py"))
@@ -44,7 +50,56 @@ def save(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def report(name):
+def audit_final(rows, by_id, catalog):
+    """Replay the recorded actions only. Never infer a different next model action."""
+    exhausted, prepared, would_pass = [], [], []
+    steps = Counter()
+    invalid_responses = 0
+    unchanged = []
+    changed = 0
+    for row in rows:
+        if row["method"] != "agent_v3":
+            continue
+        key = row["id"]
+        case = by_id[key]
+        pred = row["prediction"]
+        error = pred["error"] or ""
+        invalid_responses += error.startswith("invalid_model_response")
+        if case["category"] == "conditional" and row["score"]["passed"]:
+            if pred["outcome"]["plan"] == case["public"]["state"]["plan"]:
+                unchanged.append(key)
+            else:
+                changed += 1
+        if error != "call_budget_exhausted":
+            continue
+        exhausted.append(key)
+        workspace = Workspace(case["public"], catalog)
+        for item in pred["trace"]:
+            steps[item["tool"]] += 1
+            observed = workspace.dispatch(item["tool"], item["arguments"])
+            if observed != item["observation"]:
+                raise ValueError(f"Tool replay mismatch in {key}, step {item['step']}")
+        if not workspace.results:
+            continue
+        prepared.append(key)
+        last_id = next(reversed(workspace.results))
+        workspace.dispatch("finish", {"result_id": last_id})
+        simulated = {**pred, **workspace.selected, "finished": True, "error": None}
+        if evaluate(case, simulated, catalog)["passed"]:
+            would_pass.append(key)
+    return {
+        "budget_exhausted": exhausted,
+        "steps_in_exhausted": dict(steps),
+        "with_result_id": prepared,
+        "would_pass_with_last_prepare": would_pass,
+        "invalid_model_responses": invalid_responses,
+        "unchanged_choices": unchanged_choices(by_id.values()),
+        "conditional_successes_with_change": changed,
+        "conditional_successes_without_change": unchanged,
+    }
+
+
+def report(name, *, audit_only=False):
     folder = DEST / "runs" / name
     config = json.loads((folder / "config.json").read_text(encoding="utf-8"))
     rows = [
@@ -56,28 +111,35 @@ def report(name):
     by_id = {c["id"]: c for c in cases}
     if config["cases_sha256"] != digest(cases) or config["catalog_sha256"] != digest(catalog):
         raise ValueError("Data changed")
+    if config["split"] == "test":
+        frozen = json.loads((DEST / "frozen_config.json").read_text(encoding="utf-8"))
+        if any(config[k] != v for k, v in frozen.items()):
+            raise ValueError("Run differs from frozen configuration")
     if len(rows) != len(cases) * 2 or len({(r["id"], r["method"]) for r in rows}) != len(rows):
         raise ValueError("Incomplete or duplicated records")
     for r in rows:
         if evaluate(by_id[r["id"]], r["prediction"], catalog) != r["score"]:
             raise ValueError("Replay mismatch")
+    methods = config["methods"]
+    baseline, agent = methods
     pairs = {key: {r["method"]: r for r in rows if r["id"] == key} for key in by_id}
     if any(
-        p["agent_v3"]["prediction"]["input_sha256"]
-        != p["baseline_v3"]["prediction"]["input_sha256"]
+        p[agent]["prediction"]["input_sha256"] != p[baseline]["prediction"]["input_sha256"]
         for p in pairs.values()
     ):
         raise ValueError("Methods received different facts")
+    if audit_only:
+        print(json.dumps(audit_final(rows, by_id, catalog), ensure_ascii=False, indent=2))
+        return
     table = Counter(
-        (p["baseline_v3"]["score"]["passed"], p["agent_v3"]["score"]["passed"])
-        for p in pairs.values()
+        (p[baseline]["score"]["passed"], p[agent]["score"]["passed"]) for p in pairs.values()
     )
     agent_only, baseline_only = table[(False, True)], table[(True, False)]
     result = {
         "run": name,
         "split": config["split"],
         "n": len(cases),
-        "methods": {m: describe([r for r in rows if r["method"] == m]) for m in METHODS},
+        "methods": {m: describe([r for r in rows if r["method"] == m]) for m in methods},
         "paired": {
             "agent_only": agent_only,
             "baseline_only": baseline_only,
@@ -88,15 +150,12 @@ def report(name):
         },
         "tools": dict(
             Counter(
-                t["tool"]
-                for r in rows
-                if r["method"] == "agent_v3"
-                for t in r["prediction"]["trace"]
+                t["tool"] for r in rows if r["method"] == agent for t in r["prediction"]["trace"]
             )
         ),
         "feedback": [],
     }
-    for method in METHODS:
+    for method in methods:
         result["methods"][method]["categories"] = {
             category: {
                 "n": sum(r["method"] == method and r["category"] == category for r in rows),
@@ -109,7 +168,7 @@ def report(name):
             for category in sorted({r["category"] for r in rows})
         }
     for r in rows:
-        if r["method"] != "agent_v3":
+        if r["method"] != agent:
             continue
         attempts = [t for t in r["prediction"]["trace"] if t["tool"] == "prepare"]
         if attempts:
@@ -138,9 +197,6 @@ def report(name):
             )
     save(folder / "metrics.json", result)
     if config["split"] == "test":
-        frozen = json.loads((DEST / "frozen_config.json").read_text(encoding="utf-8"))
-        if any(config[k] != v for k, v in frozen.items()):
-            raise ValueError("Run differs from frozen configuration")
         save(DEST / "metrics.json", result)
         lines = [
             "# Поэпизодные результаты",
@@ -165,7 +221,7 @@ def report(name):
         from matplotlib import pyplot as plt
 
         fig, axes = plt.subplots(1, 2, figsize=(9, 4), layout="constrained")
-        for i, method in enumerate(METHODS):
+        for i, method in enumerate(methods):
             stats = result["methods"][method]
             value = stats["passed"] / stats["n"]
             lo, hi = stats["primary_wilson_95"]
@@ -188,15 +244,23 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--run-id")
-    parser.add_argument("--freeze", action="store_true")
-    parser.add_argument("--report")
+    parser.add_argument("--agent", choices=["agent_v3", "agent_v4"], default="agent_v3")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--freeze", action="store_true")
+    mode.add_argument("--report")
+    mode.add_argument("--audit", action="store_true", help="Inspect frozen final traces offline")
     args = parser.parse_args()
+    if args.audit:
+        report("final", audit_only=True)
+        return
     if args.report:
         report(args.report)
         return
+    if args.split == "test" and args.agent != "agent_v3":
+        parser.error("The frozen test is for agent_v3. Use --split dev for agent_v4.")
     catalog, _, _ = load_inputs()
     cases = build_cases(catalog, args.split)
-    config = snapshot(catalog, cases)
+    config = snapshot(catalog, cases, args.agent)
     DEST.mkdir(parents=True, exist_ok=True)
     if args.freeze:
         if args.split != "test" or (DEST / "frozen_config.json").exists():
@@ -214,15 +278,17 @@ def main():
         if frozen != config:
             parser.error("Source, data or settings differ from frozen test")
     jobs = []
+    methods = ["baseline_v3", args.agent]
     rng = random.Random(2026120603)
     for case in cases:
-        methods = list(METHODS)
-        rng.shuffle(methods)
-        jobs.extend((case, m) for m in methods)
+        order = methods.copy()
+        rng.shuffle(order)
+        jobs.extend((case, m) for m in order)
     config.update(
         split=args.split,
+        unchanged_choices=unchanged_choices(cases),
         schedule=[[c["id"], m] for c, m in jobs],
-        methods=METHODS,
+        methods=methods,
         interval_seconds=3.1,
         jobs=3,
     )
