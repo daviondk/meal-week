@@ -1,0 +1,235 @@
+{
+  "run": "final",
+  "split": "test",
+  "n": 30,
+  "methods": {
+    "baseline_v3": {
+      "n": 30,
+      "passed": 16,
+      "fields_ok": 16,
+      "effect_ok": 19,
+      "primary_n": 30,
+      "primary_passed": 16,
+      "primary_wilson_95": [
+        0.36142299619873297,
+        0.6976761109230025
+      ],
+      "violating_previews": 0,
+      "errors": {},
+      "median_seconds": 9.440349999999999,
+      "p95_seconds": 14.4992,
+      "mean_calls": 1,
+      "api_seconds_median": 1.0327823499997066,
+      "usage": {
+        "prompt_tokens": 353639,
+        "completion_tokens": 1745,
+        "total_tokens": 355384,
+        "cost": 0
+      },
+      "categories": {
+        "conditional": {
+          "n": 12,
+          "passed": 4
+        },
+        "edit": {
+          "n": 6,
+          "passed": 5
+        },
+        "response": {
+          "n": 6,
+          "passed": 1
+        },
+        "week": {
+          "n": 6,
+          "passed": 6
+        }
+      }
+    },
+    "agent_v3": {
+      "n": 30,
+      "passed": 16,
+      "fields_ok": 17,
+      "effect_ok": 17,
+      "primary_n": 30,
+      "primary_passed": 16,
+      "primary_wilson_95": [
+        0.36142299619873297,
+        0.6976761109230025
+      ],
+      "violating_previews": 1,
+      "errors": {
+        "call_budget_exhausted": 12
+      },
+      "median_seconds": 36.31565,
+      "p95_seconds": 55.9267,
+      "mean_calls": 4.266666666666667,
+      "api_seconds_median": 5.068162149998898,
+      "usage": {
+        "prompt_tokens": 1673747,
+        "completion_tokens": 5367,
+        "total_tokens": 1679114,
+        "cost": 0
+      },
+      "categories": {
+        "conditional": {
+          "n": 12,
+          "passed": 11
+        },
+        "edit": {
+          "n": 6,
+          "passed": 4
+        },
+        "response": {
+          "n": 6,
+          "passed": 0
+        },
+        "week": {
+          "n": 6,
+          "passed": 1
+        }
+      }
+    }
+  },
+  "paired": {
+    "agent_only": 7,
+    "baseline_only": 7,
+    "both_pass": 9,
+    "both_fail": 7,
+    "difference": 0.0,
+    "mcnemar_exact_p": 1.0
+  },
+  "tools": {
+    "inspect": 67,
+    "prepare": 36,
+    "finish": 18,
+    "search": 7
+  },
+  "feedback": [
+    {
+      "id": "T05",
+      "prepares": 1,
+      "first_prepare_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "T07",
+      "prepares": 2,
+      "first_prepare_passed": true,
+      "final_passed": false
+    },
+    {
+      "id": "T08",
+      "prepares": 1,
+      "first_prepare_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "T09",
+      "prepares": 1,
+      "first_prepare_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "T10",
+      "prepares": 1,
+      "first_prepare_passed": false,
+      "final_passed": false
+    },
+    {
+      "id": "T11",
+      "prepares": 1,
+      "first_prepare_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "T12",
+      "prepares": 1,
+      "first_prepare_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "T13",
+      "prepares": 1,
+      "first_prepare_passed": false,
+      "final_passed": false
+    },
+    {
+      "id": "T17",
+      "prepares": 2,
+      "first_prepare_passed": false,
+      "final_passed": false
+    },
+    {
+      "id": "T19",
+      "prepares": 3,
+      "first_prepare_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "T20",
+      "prepares": 1,
+      "first_prepare_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "T21",
+      "prepares": 2,
+      "first_prepare_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "T22",
+      "prepares": 1,
+      "first_prepare_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "T23",
+      "prepares": 2,
+      "first_prepare_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "T24",
+      "prepares": 2,
+      "first_prepare_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "T25",
+      "prepares": 2,
+      "first_prepare_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "T26",
+      "prepares": 2,
+      "first_prepare_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "T27",
+      "prepares": 2,
+      "first_prepare_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "T28",
+      "prepares": 2,
+      "first_prepare_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "T29",
+      "prepares": 3,
+      "first_prepare_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "T30",
+      "prepares": 3,
+      "first_prepare_passed": false,
+      "final_passed": false
+    }
+  ]
+}

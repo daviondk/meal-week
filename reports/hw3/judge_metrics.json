@@ -1,0 +1,44 @@
+{
+  "run": "test_final",
+  "menus": {
+    "baseline": {
+      "n_feasible_week_cases": 9,
+      "prepared": 7,
+      "passed": 0,
+      "mean_fraction_among_prepared": 0.6428571428571428
+    },
+    "agent": {
+      "n_feasible_week_cases": 9,
+      "prepared": 9,
+      "passed": 0,
+      "mean_fraction_among_prepared": 0.6666666666666666
+    }
+  },
+  "texts": {
+    "groundedness": {
+      "mean": 0.6,
+      "counts": {
+        "0": 18,
+        "2": 6,
+        "1": 6
+      }
+    },
+    "next_step": {
+      "mean": 0.9,
+      "counts": {
+        "1": 9,
+        "0": 12,
+        "2": 9
+      }
+    },
+    "n": 30,
+    "false_save_claims": 7,
+    "missing_final_text": 3
+  },
+  "sha256": {
+    "predictions": "0a3a827424ede892392718013e0939ef68bd605c3c6e2af31f30bf448978f084",
+    "menu_ratings": "bb191a8164c0027865a65b4db3529d9e41dbbf6659f115e2098ce65a8508c221",
+    "text_ratings": "7e1556aa870ace9a3b9dce57e95d46473065804dfde3fb5243351b31aca3e161",
+    "packets": "3f51da71ee5dc66a710fe3829a59c4d539ebfe008b25eb2634bdfac4ba4ea094"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "completed_records": 9,
+  "reason": "Stopped development run: evidence schema adds unsupported prose and defaults. Simplify to flat command before further regression.",
+  "source_commit": "abf0c34",
+  "use_for_final_comparison": false
+}
